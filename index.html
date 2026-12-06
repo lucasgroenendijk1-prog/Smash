@@ -1034,6 +1034,123 @@
   .ps-body .court-chip { background: var(--paper); color: var(--ink); border: 1px solid var(--court); }
   .ps-slot { margin: -0.5rem 0 0.85rem calc(0.95rem - 1px); padding: 0 0 0 1.6rem; border-left: 2px solid var(--line); }
   .ps-slot .pp-card { margin: 0; }
+  .card-soft { margin-top: 0.8rem; padding: 0.75rem; border-radius: 12px; background: var(--court-soft); }
+  .lc-box { margin-top: 0.6rem; padding: 0.8rem; border-radius: 12px; background: var(--court-soft); border: 1px solid var(--court); }
+  .lc-top { display: flex; justify-content: space-between; align-items: center; }
+  .lc-q { font-weight: 800; margin: 0.55rem 0 0.45rem; }
+  .lc-opts { display: flex; flex-direction: column; gap: 0.35rem; }
+  .lc-opts .chip { text-align: left; background: var(--card); }
+  .lc-done { display: flex; flex-direction: column; gap: 0.2rem; }
+  .lc-level { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; color: var(--court-strong); line-height: 1; }
+  .om { display: flex; flex-direction: column; gap: 0.2rem; }
+  .om-top { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.25rem; }
+  .om-spots { font-size: 0.75rem; font-weight: 800; background: var(--ball); color: var(--ball-ink); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .om-tag { font-size: 0.72rem; font-weight: 800; background: var(--paper); border: 1px solid var(--line); color: var(--muted); padding: 0.15rem 0.55rem; border-radius: 999px; }
+  .om-tag.ok { background: var(--court-soft); border-color: var(--court-soft); color: var(--court-strong); }
+  .om-when { font-size: 1.1rem; }
+  .om-live { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.5rem 0.65rem; border-radius: 10px; background: var(--card); font-size: 0.85rem; }
+  .sb-dots { display: flex; gap: 0.35rem; margin-top: 0.6rem; }
+  .sb-dots span { flex: 1; text-align: center; padding: 0.35rem 0; border-radius: 9px; font-size: 0.78rem; font-weight: 800; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+  .sb-dots span.on { background: var(--court); border-color: var(--court); color: #fff; }
+  .lr { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .lr:last-child { border-bottom: none; }
+  .home-hello { align-items: center; }
+  #homeMain .sp-visual { min-height: 4.6rem; padding: 0.7rem; }
+  #homeMain .sp-icon { font-size: 2rem; }
+  #homeMain .sp-list { display: none; }
+  #homeMain .sp-page { gap: 0.5rem; padding: 0.95rem 0.9rem 0.9rem; }
+  #homeMain .sp-head { font-size: 1.15rem; }
+  #homeMain .nx-row { padding: 0.5rem 0.6rem; }
+  #spStarter .sb { padding: 0.8rem 1rem; }
+  #spStarter .sb p { display: none; }
+  .home-pts { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; border-radius: 999px; background: var(--court-soft); color: var(--court-strong); text-decoration: none; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+  .home-pts .ic, .club-pts .ic { width: 16px; height: 16px; }
+  .home-more { margin: 0; text-align: center; }
+  .home-more-link { display: block; margin-top: 0.5rem; font-weight: 700; text-decoration: none; }
+  .club-quick { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .club-pts { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--court-strong); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+  .prof-stats { display: flex; gap: 0.6rem; padding: 0.8rem 1rem; }
+  .prof-stats > div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .prof-stats strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; color: var(--court-strong); line-height: 1.1; }
+  .prof-stats span { font-size: 0.74rem; color: var(--muted); }
+  .my-club { padding: 0.9rem 1rem; }
+  .my-club-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+  .my-club-acts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; }
+  .my-club-acts a { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-decoration: none; color: var(--ink); font-size: 0.72rem; font-weight: 700; text-align: center; }
+  .sm-link { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); padding: 0.8rem 1rem; }
+  .sm-link > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+  .sm-link .ic { width: 22px; height: 22px; color: var(--court-strong); }
+  .home-top { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: -0.4rem; }
+  .home-cup.pts .ic { background: var(--court); color: #fff; }
+  .home-cup { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+  .home-cup .ic { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--ball); color: var(--ball-ink); }
+  .home-cup strong { color: var(--court-strong); }
+  .hero { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(140deg, var(--court) 0%, var(--court-strong) 100%); color: #fff; box-shadow: 0 10px 26px rgba(10, 107, 102, 0.28); touch-action: pan-y; }
+  .hero-track { display: flex; transition: transform 0.55s cubic-bezier(.4,.1,.2,1); }
+  .hero-page { flex: 0 0 100%; min-width: 100%; position: relative; padding: 1.1rem 1.1rem 2.6rem; min-height: 15.5rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .hero-top { display: flex; gap: 0.4rem; align-items: center; }
+  .hero-num { font-size: 0.75rem; font-weight: 800; background: var(--ball); color: var(--ball-ink); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .hero-count { font-size: 0.75rem; font-weight: 800; background: rgba(255,255,255,0.2); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .hero-head { font-size: 1.45rem; line-height: 1.15; margin: 0.1rem 4.2rem 0 0; color: #fff; }
+  .hero-text { margin: 0; font-size: 0.88rem; color: rgba(255,255,255,0.88); max-width: 92%; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero-mock { display: flex; flex-direction: column; gap: 0.3rem; max-width: 70%; margin-top: 0.15rem; }
+  .hero-mock .sp-m-row:nth-child(n+3) { display: none; }
+  .hero-icon { position: absolute; top: 0.9rem; right: 1rem; width: 3.4rem; height: 3.4rem; border-radius: 1.1rem; display: grid; place-items: center; background: rgba(255,255,255,0.16); }
+  .hero-icon .ic { width: 28px; height: 28px; color: #fff; }
+  .hero-page { cursor: pointer; }
+  .hero-go { position: absolute; right: 1rem; bottom: 0.9rem; width: 3.1rem; height: 3.1rem; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: transparent; color: rgba(255,255,255,0.55); border: 2.5px solid rgba(255,255,255,0.6); transition: background 0.2s, color 0.2s, transform 0.15s; }
+  .hero-go:active { transform: scale(0.92); }
+  .hero-go[aria-pressed="true"] { background: var(--ball); border-color: var(--ball); color: var(--ball-ink); box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+  .hero-donetag { display: none; align-items: center; gap: 0.2rem; font-size: 0.75rem; font-weight: 800; background: rgba(255,255,255,0.2); padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .hero-donetag .ic { width: 13px; height: 13px; }
+  .hero-page.done .hero-donetag { display: inline-flex; }
+  .hero-page.done .hero-head, .hero-page.done .hero-text, .hero-page.done .hero-mock { opacity: 0.6; }
+  .hero-go .ic { width: 24px; height: 24px; }
+  .hero-dots { position: absolute; left: 0; right: 0; bottom: 1.15rem; display: flex; justify-content: center; gap: 0.4rem; pointer-events: none; }
+  .hero-dots button { pointer-events: auto; width: 8px; height: 8px; padding: 0; border: none; border-radius: 99px; background: rgba(255,255,255,0.45); cursor: pointer; transition: width 0.25s, background 0.25s; }
+  .hero-dots button.on { width: 22px; background: #fff; }
+  @media (prefers-reduced-motion: reduce) { .hero-track { transition: none; } }
+  .home-pts-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-radius: 14px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
+  .home-pts-row > span:nth-child(2) { flex: 1; }
+  .home-pts-row .ic { width: 20px; height: 20px; color: var(--court-strong); }
+  .sp-plan { margin: 0 !important; width: 100%; justify-content: center; padding: 0.9rem 1rem; font-size: 1.05rem; border-radius: 14px; }
+  .sp-plan .ic { width: 20px; height: 20px; }
+  .sp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .sp-duo-c { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem; text-decoration: none; color: var(--ink); }
+  .sp-duo-c .ic { width: 22px; height: 22px; color: var(--court-strong); margin-bottom: 0.2rem; }
+  .sp-duo-c strong { font-size: 0.95rem; line-height: 1.2; }
+  .sp-duo-c span { font-size: 0.78rem; color: var(--muted); }
+  #profStarter .sb p { display: none; }
+  .ca-box { margin-top: 0.4rem; }
+  .ca-stage { border-radius: 14px; overflow: hidden; background: #dff1ec; }
+  .ca { display: block; width: 100%; height: auto; }
+  .ca-glass { fill: #cfe9e3; stroke: #9fd3c9; stroke-width: 1.5; }
+  .ca-court { fill: #2f8f7f; }
+  .ca-line { stroke: rgba(255,255,255,0.85); stroke-width: 0.8; fill: none; }
+  .ca-net { stroke: #fff; stroke-width: 2.2; stroke-dasharray: 2 1.4; }
+  .ca-zone { fill: rgba(228, 251, 94, 0.35); stroke: #e4fb5e; stroke-width: 0.8; }
+  .ca-arrow { fill: none; stroke: #0a6b66; stroke-width: 2; stroke-dasharray: 3 2; }
+  .ca-pl circle:first-child { stroke: #fff; stroke-width: 1.6; }
+  .ca-us circle:first-child { fill: #0a6b66; }
+  .ca-them circle:first-child { fill: #f08a3c; }
+  .ca-rk { fill: #fff; stroke: #0c2a30; stroke-width: 0.7; }
+  .ca-me { font: 700 4.4px Karla, sans-serif; fill: #fff; text-anchor: middle; }
+  .ca-ball { fill: #e4fb5e; stroke: #2b3300; stroke-width: 0.8; }
+  .ca-trail { fill: none; stroke: rgba(228, 251, 94, 0.55); stroke-width: 1; stroke-dasharray: 1.5 2; }
+  .ca-hit { fill: none; stroke: #fff; stroke-width: 1.2; }
+  .ca-txt { font: 800 7px Karla, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(12, 42, 48, 0.55); stroke-width: 1.6px; }
+  .ca-big { font: 800 12px 'Barlow Condensed', sans-serif; fill: #e4fb5e; text-anchor: middle; paint-order: stroke; stroke: rgba(12, 42, 48, 0.6); stroke-width: 2px; }
+  .ca-board { fill: rgba(12, 42, 48, 0.82); }
+  .ca-score { font: 800 22px 'Barlow Condensed', sans-serif; fill: #e4fb5e; text-anchor: middle; }
+  .ca-cap { margin: 0.55rem 0 0.4rem; font-weight: 700; font-size: 0.95rem; min-height: 2.6em; }
+  .ca-ctrl { display: flex; align-items: center; gap: 0.4rem; }
+  .ca-btn { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--court-strong); font-weight: 800; cursor: pointer; }
+  .ca-play { background: var(--court); color: #fff; border-color: var(--court); }
+  .ca-voice { font-size: 0.95rem; }
+  .ca-dots { display: flex; gap: 0.3rem; margin-left: auto; }
+  .ca-dots span { width: 7px; height: 7px; border-radius: 99px; background: var(--line); }
+  .ca-dots span.on { width: 18px; background: var(--court); }
   .sp-hint { font-size: 0.72rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 700; float: right; }
   .sp-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     margin: 0.9rem -16px 0; padding: 2px 16px 6px; scroll-padding-left: 16px; scrollbar-width: none; }
@@ -2624,15 +2741,23 @@
 
   var EVENT_SEEDS = [
     { suffix: '1', title: 'Openingstoernooi', daysFromNow: 10, time: '10:00', description: 'Gezellig laagdrempelig toernooi voor alle niveaus.' },
-    { suffix: '2', title: 'Clubavond met borrel', daysFromNow: 21, time: '19:00', description: 'Vrij spelen gevolgd door een borrel.' }
+    { suffix: '2', title: 'Clubavond met borrel', daysFromNow: 21, time: '19:00', description: 'Vrij spelen gevolgd door een borrel.' },
+    { suffix: '3', title: 'Welkomstpotje — nieuw bij de club', daysFromNow: 3, time: '19:30', kind: 'welkom', levelFrom: 10, levelTo: 6,
+      description: 'Elke week: speel mee met andere nieuwe spelers en een vaste gastheer of gastvrouw. Je hoeft niemand te kennen en geen partner mee te nemen.' },
+    { suffix: '4', title: 'Beginnersclinic', daysFromNow: 6, time: '10:00', kind: 'clinic', levelFrom: 10, levelTo: 7,
+      description: 'Een uur les van een trainer: opslag, punten tellen en de bal na het glas. Racket te leen.' },
+    { suffix: '5', title: 'Clinic: naar het net & de bandeja', daysFromNow: 13, time: '19:00', kind: 'clinic', levelFrom: 7, levelTo: 4,
+      description: 'Voor spelers die de basis kennen en willen leren aanvallen.' }
   ];
 
   async function ensureEventsSeeded(clubId) {
     var snap = await S.db.collection('events').where('clubId', '==', clubId).get();
-    if (!snap.empty) return;
+    var have = {}; snap.docs.forEach(function (d) { have[d.id] = true; });
     for (var i = 0; i < EVENT_SEEDS.length; i++) {
-      var e = EVENT_SEEDS[i];
-      await S.db.doc('events/evt-' + clubId + '-' + e.suffix).set({ clubId: clubId, title: e.title, description: e.description, date: dateInDays(e.daysFromNow), time: e.time });
+      var e = EVENT_SEEDS[i], eid = 'evt-' + clubId + '-' + e.suffix;
+      if (have[eid] || (!snap.empty && Number(e.suffix) <= 2)) continue;
+      await S.db.doc('events/' + eid).set({ clubId: clubId, title: e.title, description: e.description, date: dateInDays(e.daysFromNow), time: e.time,
+        kind: e.kind || null, levelFrom: e.levelFrom || null, levelTo: e.levelTo || null });
     }
   }
 
@@ -2677,6 +2802,10 @@
       return '<div style="padding:0.7rem 0; border-bottom:1px solid var(--line);">' +
         '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; flex-wrap:wrap;">' +
         '<strong>' + esc(e.title) + '</strong><span class="muted small tnum">' + esc(e.date) + ' · ' + esc(e.time) + '</span></div>' +
+        ((e.kind || e.levelFrom) ? '<div class="chip-row" style="margin-top:0.3rem;">' +
+          (e.kind === 'clinic' ? '<span class="om-tag">Clinic</span>' : e.kind === 'welkom' ? '<span class="om-tag">Nieuw bij de club</span>' : '') +
+          (e.levelFrom && Number(e.levelFrom) >= 9 ? '<span class="om-tag">Voor beginners</span>' : '') +
+          (e.levelFrom && S.player && S.player.level != null && Number(S.player.level) <= Number(e.levelFrom) && Number(S.player.level) >= Number(e.levelTo) ? '<span class="om-tag ok">Past bij jouw niveau</span>' : '') + '</div>' : '') +
         '<p class="small muted" style="margin:0.3rem 0 0;">' + esc(e.description) + '</p>' +
         (goers.length ? '<p class="small muted" style="margin:0.3rem 0 0;">' + ic('users') + ' <strong class="tnum">' + goers.length + '</strong> aanmelding' + (goers.length === 1 ? '' : 'en') +
           (namesPreview ? ' — ' + namesPreview + (goers.length > 4 ? ' e.a.' : '') : '') + '</p>' : '') +
@@ -3037,8 +3166,11 @@
     }
     main.appendChild(bodyEl);
     app.appendChild(main);
+    // De pilot-melding + privacylink staat alleen bij Profiel en op de schermen zonder account (aanmelden/inloggen).
     var foot = document.querySelector('footer.note');
-    if (!foot) {
+    var wantFoot = !S.player || activeTab === 'profiel';
+    if (foot && !wantFoot) foot.remove();
+    if (!foot && wantFoot) {
       foot = el('<footer class="note">Smash — pilotversie. Gegevens zijn zichtbaar voor iedereen die deze pagina kan openen; geen echte accountbeveiliging. · <a href="#/privacy">Privacyverklaring</a></footer>');
       document.body.appendChild(foot);
     }
@@ -3057,7 +3189,7 @@
         { href: '#/chat', icon: NAV_ICONS.chat, label: 'Chat', tab: ['chat'], accent: '#0a7d76', tint: '#dff3f0' },
         { href: '#/profiel', icon: NAV_ICONS.profiel, label: 'Profiel', tab: ['profiel'], accent: '#0a7d76', tint: '#dff3f0' }
       ].forEach(function (it) {
-        var href = it.href || (base + it.seg);
+        var href = it.href || (it.seg === '/feed' ? '#/feed' : base + it.seg);
         var a = el('<a href="' + href + '" style="--navaccent:' + it.accent + ';--navtint:' + it.tint + ';"><span class="navicon">' + it.icon + '</span>' + it.label + '</a>');
         if (it.tab.indexOf(activeTab) !== -1) a.classList.add('active');
         bnav.appendChild(a);
@@ -3463,26 +3595,19 @@
     body.innerHTML =
       wedstrijdenTabsHtml('algemeen', 'spelen') +
       pageHeadHtml('<h1>Spelen</h1>', 'spelenMenuBtn') +
-      pendingBanner(pending) +
-      '<div class="quick-grid quick-row">' +
-        tile(ic('calendar'), '1 · Plannen', '#/plan/nieuw', true) +
-        tile(ic('padel'), '2 · Baan huren', '#/baan-huren') +
-        tile(ic('pencil'), '3 · Uitslag', '#/partij/nieuw') +
-        tile(ic('search'), 'Tegenstander zoeken', '#/zoeken') +
+      '<a class="btn sp-plan" href="#/plan/nieuw">' + ic('calendar') + ' Potje plannen</a>' +
+      '<div class="sp-duo">' +
+        '<a class="card sp-duo-c" href="#/meedoen">' + ic('hand') + '<strong>Speel mee</strong><span>Open plekken op jouw niveau</span></a>' +
+        '<a class="card sp-duo-c" href="#/zoeken">' + ic('search') + '<strong>Tegenstander zoeken</strong><span>Spelers in de buurt</span></a>' +
       '</div>' +
+      '<p class="home-section-title" style="margin:0.3rem 0 -0.4rem;">Mijn potjes</p>' +
       tabsetHtml('spelen', [
         { key: 'uitnodigingen', label: 'Uitnodigingen' + countBadge(openInv),
           html: '<div class="card">' + (invites.length ? planInvitesHtml(invites).replace('margin-top:0.8rem;', '')
             : '<p class="empty" style="padding:0;">Nog geen uitnodigingen. Als iemand je uitnodigt voor een potje, zie je dat hier.</p>') + '</div>' },
         { key: 'planningen', label: 'Mijn planningen',
           html: '<div class="card">' + (myPlans ? myPlans.replace('margin-top:0.8rem;', '')
-            : '<p class="empty" style="padding:0;">Je hebt nog geen lopende planning.</p><a class="btn small" href="#/plan/nieuw" style="margin-top:0.6rem;">Potje plannen</a>') + '</div>' },
-        { key: 'clubs', label: 'Mijn clubs',
-          html: '<div class="card">' + (hasClub ? homeClubs.map(function (c) {
-              return '<a class="plan-mine" href="#/club/' + c.id + '/spelen"><span><strong>' + esc(c.name) + '</strong><br><span class="muted small">' + esc(c.city) +
-                ' · baan huren, evenementen, punten</span></span><span class="muted">›</span></a>';
-            }).join('')
-            : '<p class="empty" style="padding:0;">Nog geen thuisclub.</p><a class="btn secondary small" href="#/clubkaart" style="margin-top:0.6rem;">Kies een club</a>') + '</div>' }
+            : '<p class="empty" style="padding:0;">Je hebt nog geen lopende planning.</p>') + '</div>' }
       ], openInv ? 'uitnodigingen' : (myPlans && !invites.length ? 'planningen' : 'uitnodigingen'));
     renderShell('algemeen', body, 'spelen');
 
@@ -3495,6 +3620,9 @@
           if (f) f.addEventListener('submit', function () { setTimeout(function () { closeSheet(true); }, 0); });
         } },
         { icon: ic('check'), label: 'Te bevestigen', sub: pending ? pending + ' partij(en) wachten op jou' : 'Niets te bevestigen', href: '#/te-bevestigen' },
+        { icon: ic('pencil'), label: 'Partij loggen', sub: 'Uitslag doorgeven', href: '#/partij/nieuw' },
+        { icon: ic('users'), label: 'Vriendengroepen', sub: 'Je vaste maatjes met eigen ranglijst', href: '#/ranglijst?tab=vrienden' },
+        { icon: ic('book'), label: 'Padel leren', sub: 'Regels, slagen en tactiek per niveau', href: '#/leren' },
         { icon: ic('trophy'), label: 'Ranglijst', href: '#/ranglijst' }
       ]);
     });
@@ -3510,8 +3638,8 @@
     boeken: { title: 'Baan huren', hrefFor: function (cid) { return '#/club/' + cid + '/boeken'; } },
     evenementen: { title: 'Evenementen', hrefFor: function (cid) { return '#/club/' + cid + '/spelen?sectie=evenementen'; } },
     punten: { title: 'Punten & beloningen', hrefFor: function (cid) { return '#/club/' + cid + '/spelen?sectie=punten'; } },
-    toernooien: { title: 'Toernooien', hrefFor: function (cid) { return '#/club/' + cid + '/spelen?sectie=toernooien'; } },
-    clubfeed: { title: 'Clubfeed', hrefFor: function (cid) { return '#/club/' + cid + '/feed'; } },
+    toernooien: { title: 'Evenementen', hrefFor: function (cid) { return '#/club/' + cid + '/spelen?sectie=evenementen'; } },
+    clubfeed: { title: 'Feed', hrefFor: function (cid) { return '#/feed?club=' + cid; } },
     clubranglijst: { title: 'Clubranglijst', hrefFor: function (cid) { return '#/club/' + cid + '/ranglijst'; } }
   };
 
@@ -3529,6 +3657,8 @@
     if (!sectie) return;
     var target = document.getElementById('sec-' + sectie);
     if (!target) return;
+    var panel = target.closest('[data-panel]');
+    if (panel) { selectTab(panel.parentElement, panel.getAttribute('data-panel'), true); return; }
     setTimeout(function () {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       target.classList.add('section-flash');
@@ -3546,23 +3676,19 @@
     { key: 'zoeken', title: 'Tegenstander zoeken', href: '#/zoeken',
       keys: 'tegenstander zoeken speler spelers vinden filter filteren niveau leeftijd geslacht uitnodigen tegenspeler maatje',
       steps: [
-        'Tik op Home of bij Spelen op "Tegenstander zoeken".',
-        'Bovenaan bij "Nu beschikbaar" zie je wie er kan spelen, met niveau, club en tijd.',
-        'Tik op "Uitnodigen" (of "Aansluiten" bij een duo of trio): er gaat meteen een berichtje naar die speler(s).',
+        'Tik bij Spelen op "Tegenstander zoeken".',
+        'Je ziet iedereen die vindbaar is, met niveau, woonplaats en club.',
         'Tik op "Filters" om te filteren op geslacht, leeftijd, woonplaats, club of niveau en tik op "Toon spelers".',
-        'Onder "Alle spelers" staat iedereen die vindbaar is; tik op "Uitnodigen" om te chatten.',
-        'Wil je zelf gevonden worden? Zet jezelf beschikbaar (zie "Beschikbaar zetten").'
+        'Tik op "Uitnodigen" om te chatten en een potje af te spreken.',
+        'Liever meteen meespelen? Kijk bij "Speel mee" voor open plekken in potjes op jouw niveau.'
       ] },
-    { key: 'beschikbaar', title: 'Beschikbaar zetten (alleen of met medespelers)', href: '#/zoeken',
-      keys: 'beschikbaar beschikbaarheid zetten wekelijks elke week eenmalig datum samen duo trio medespeler medespelers accepteren weigeren online zoeken nog iemand',
+    { key: 'meedoen', title: 'Meespelen in een open potje', href: '#/meedoen',
+      keys: 'speel mee meedoen open plek plekken aansluiten invallen beschikbaar niemand kennen beginners welkom',
       steps: [
-        'Ga naar "Tegenstander zoeken" en tik op "Beschikbaar zetten".',
-        'Kies "Eenmalig" (een dag deze week, of "Andere datum" voor de rest van het jaar) of "Elke week herhalen".',
-        'Kies hoe laat, hoelang en bij welke club.',
-        'Speel je al met 1 of 2 anderen? Typ hun naam of tik ze aan bij "Met wie speel je al?".',
-        'Zij krijgen automatisch een berichtje met "Accepteren" of "Weigeren".',
-        'Pas als iedereen heeft geaccepteerd sta je online; anderen zien dan bijvoorbeeld "zoekt nog 1 speler".',
-        'Aanpassen of stoppen doe je met de knoppen op dezelfde kaart.'
+        'Ga naar Spelen en tik op "Speel mee".',
+        'Je ziet potjes waar nog een plek vrij is, standaard op jouw niveau.',
+        'Tik op "Ik doe mee": je staat meteen in de planning en de organisator krijgt een berichtje.',
+        'Zelf een plek over? Open in je planning bij stap 5 "Spelen" de knop "Plek vrij? Open voor anderen".'
       ] },
     { key: 'loggen', title: 'Partij loggen', href: '#/partij/nieuw',
       keys: 'partij loggen uitslag score doorgeven invullen set sets partner gewisseld wisselen onbekende speler resultaat gewonnen verloren',
@@ -3776,6 +3902,8 @@
         keys: 'partij loggen uitslag score doorgeven wedstrijd gewonnen verloren resultaat' },
       { group: 'spelen', step: 4, icon: ic('check'), title: 'Te bevestigen', sub: pending ? pending + ' partij(en) wachten op jou' : 'Niets te bevestigen', href: '#/te-bevestigen', count: pending,
         keys: 'bevestigen bevestiging uitslag score openstaand wachten' },
+      { group: 'spelen', icon: ic('hand'), title: 'Speel mee', sub: 'Open plekken in potjes op jouw niveau', href: '#/meedoen',
+        keys: 'speel mee meedoen open plek plekken aansluiten invallen niemand kennen beginners welkom lastminute' },
       { group: 'spelen', icon: ic('search'), title: 'Tegenstander zoeken', sub: 'Nog niemand om mee te spelen? Zoek spelers op jouw niveau', href: '#/zoeken',
         keys: 'tegenstander zoeken spelers maatje partner buurt niveau vinden beschikbaar' },
       { group: 'spelen', icon: ic('trophy'), title: 'Ranglijst', sub: 'Landelijk en per club', href: '#/ranglijst',
@@ -3783,17 +3911,17 @@
       { group: 'spelen', icon: ic('users'), title: 'Vriendengroepen', sub: 'Eigen ranglijst met vrienden', href: '#/ranglijst?tab=vrienden',
         keys: 'vrienden vriendengroep groep eigen ranglijst vriendschappelijk' },
       { group: 'club', icon: ic('party'), title: 'Evenementen', sub: hasClub ? 'Aanmelden bij je club' : 'Kies eerst een thuisclub', href: hasClub ? clubGoalHref('evenementen') : noClubHref,
-        keys: 'evenementen events activiteit aanmelden toernooi clinic agenda' },
+        keys: 'evenementen events activiteit aanmelden toernooi toernooien clinic agenda welkomstpotje les' },
       { group: 'club', icon: ic('star'), title: 'Punten & beloningen', sub: hasClub ? 'Saldo en volgende beloning' : 'Kies eerst een thuisclub', href: hasClub ? clubGoalHref('punten') : noClubHref,
         keys: 'punten beloningen sparen saldo rewards korting' },
-      { group: 'club', icon: ic('medal'), title: 'Toernooien', sub: hasClub ? 'Seizoensreeksen bij je club' : 'Kies eerst een thuisclub', href: hasClub ? clubGoalHref('toernooien') : noClubHref,
-        keys: 'toernooi toernooien reeks competitie seizoen badges' },
       { group: 'club', icon: ic('pin'), title: 'Clubs & kaart', sub: 'Alle clubs, recensies, thuisclub kiezen', href: '#/clubkaart',
         keys: 'clubs kaart club zoeken recensie beoordeling thuisclub toevoegen locatie' },
       { group: 'community', icon: ic('camera'), title: 'Feed', sub: 'Foto’s, video’s en posts', href: '#/feed',
         keys: 'feed posts foto video plaatsen delen ontdekken volgen' },
       { group: 'community', icon: ic('chat'), title: 'Chat', sub: 'Berichten en groepschats', href: '#/chat',
         keys: 'chat berichten bericht sturen praten groepschat' },
+      { group: 'community', icon: ic('book'), title: 'Padel leren', sub: 'Regels, slagen en tactiek per niveau', href: '#/leren',
+        keys: 'leren uitleg regels punten tellen tips filmpjes techniek bandeja volley lob beter worden les clinic beginner' },
       { group: 'community', icon: ic('bag'), title: 'Padelshop', sub: 'Rackets, ballen en meer', href: '#/shop',
         keys: 'shop winkel kopen bestellen racket ballen grip spullen webshop' },
       { group: 'community', icon: ic('gear'), title: 'Profiel & instellingen', sub: 'Niveau, clubs, vindbaarheid', href: '#/profiel',
@@ -3820,36 +3948,39 @@
               bookingLinkHtml(c, '', 'Baan huren') +
               '<a class="btn secondary small" href="#/club/' + cid + '/spelen?sectie=evenementen">Evenementen</a>' +
               '<a class="btn secondary small" href="#/club/' + cid + '/ranglijst">Ranglijst</a>' +
-              '<a class="btn secondary small" href="#/club/' + cid + '/feed">Clubfeed</a>' +
             '</div></div>';
         }).join('')
       : '<div class="card"><h2>Kies je thuisclub</h2><p class="muted small">Met een thuisclub kun je banen huren, punten sparen en je aanmelden voor evenementen.</p>' +
         '<a class="btn small" href="#/clubkaart">Club kiezen op de kaart</a></div>';
 
+    var totalPts = (balances || []).reduce(function (s, x) { return s + (Number(x) || 0); }, 0);
+    groupTitles.spelen = 'Spelen';
     var body = el('<div class="stack"></div>');
     body.innerHTML =
-      '<div class="home-hello"><div><span class="eyebrow">Smash</span><h1>Hoi ' + esc((S.player.name || '').split(' ')[0] || S.player.username || '') + '</h1></div></div>' +
       consentBannerHtml() +
-      '<div id="homeGuide"></div><div id="homeNext"></div>' +
+      '<div class="home-top"><a class="home-cup" href="#/ranglijst" aria-label="Ranglijst">' + ic('trophy') + '<span id="homeRank">Ranglijst</span></a>' +
+        (hasClub ? '<a class="home-cup pts" href="' + esc(clubGoalHref('punten')) + '" aria-label="Mijn punten">' + ic('star') + '<span><strong class="tnum">' + totalPts + '</strong> punten</span></a>'
+          : '<a class="home-cup pts" href="#/clubkaart">' + ic('star') + '<span>Punten sparen</span></a>') + '</div>' +
+      stepHeroHtml(tiles.filter(function (t) { return t.step; })) +
       '<label class="home-search" for="homeSearch"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
         '<input type="search" id="homeSearch" placeholder="Wat wil je doen? Of stel een vraag…" autocomplete="off" enterkeyhint="search" aria-label="Zoek een onderdeel of stel een vraag"></label>' +
-      '<div class="chip-row ask-suggest" id="askSuggest">' +
-        ['Hoe werkt tegenstander zoeken?', 'Hoe log ik een partij?', 'Hoe zet ik me samen beschikbaar?', 'Hoe maak ik een vriendengroep?'].map(function (q) {
+      '<div class="chip-row ask-suggest" id="askSuggest" hidden>' +
+        ['Hoe werkt tegenstander zoeken?', 'Hoe log ik een partij?', 'Hoe speel ik mee in een open potje?', 'Hoe maak ik een vriendengroep?'].map(function (q) {
           return '<button type="button" class="chip ghost" data-ask="' + esc(q) + '">' + esc(q) + '</button>';
         }).join('') + '</div>' +
       '<div id="homeAsk" class="stack" hidden style="gap:0.6rem;"></div>' +
       '<p class="empty" id="homeNoResults" hidden>Niets gevonden. Probeer een ander woord, bijvoorbeeld "baan", "uitslag" of "chat".</p>' +
-      stepPagesHtml(tiles.filter(function (t) { return t.step; }), 'stappen') +
-      stepPagesHtml(tiles.filter(function (t) { return t.group === 'spelen' && !t.step; }), 'meer') +
-      ['club', 'community'].map(function (g) {
+      '<div id="homeSearchRes" class="stack" hidden>' + ['spelen', 'club', 'community'].map(function (g) {
         return '<div class="home-group" data-group="' + g + '"><p class="home-section-title">' + groupTitles[g] + '</p>' +
-          '<div class="quick-grid" style="margin-top:0.9rem;">' + tiles.filter(function (t) { return t.group === g && !t.step; }).map(tileHtml).join('') + '</div></div>';
-      }).join('') +
-      '<div id="homeClubs" class="stack"><p class="home-section-title">' + (homeIds.length > 1 ? 'Mijn clubs' : 'Mijn club') + '</p>' + clubsHtml + '</div>';
+          '<div class="quick-grid" style="margin-top:0.9rem;">' + tiles.filter(function (t) { return t.group === g; }).map(tileHtml).join('') + '</div></div>';
+      }).join('') + '</div>' +
+      '<div id="homeMain" class="stack">' +
+        '<div id="homeNext"></div><div id="homeGuide"></div><div id="homeCasual" class="stack"></div>' +
+      '</div>';
 
     renderShell('algemeen', body, 'home');
     wireConsentBanner(body);
-    fillHomeGuide(body).then(function () { return fillHomeNext(body, { pending: pending, invites: openPlanInvites, requests: myRequests }); }).catch(function () {});
+    Promise.all([fillHomeGuide(body), fillHomeCasual(body).catch(function () { return []; })]).then(function (r) { return fillHomeNext(body, { pending: pending, invites: openPlanInvites, requests: myRequests, extra: r[1] || [] }); }).catch(function () {});
 
     var input = document.getElementById('homeSearch');
     var askBox = document.getElementById('homeAsk');
@@ -3879,12 +4010,12 @@
     input.addEventListener('input', function () {
       var raw = input.value.trim();
       var isQ = looksLikeQuestion(raw);
-      document.getElementById('askSuggest').hidden = raw.length > 0;
+      document.getElementById('askSuggest').hidden = raw.length > 0 || document.activeElement !== input;
       var words = isQ ? [] : input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       var anyVisible = false;
-      body.querySelectorAll('.home-group').forEach(function (group) {
+      body.querySelectorAll('#homeSearchRes .home-group').forEach(function (group) {
         var shown = 0;
-        group.querySelectorAll('.quick-tile, .sp-page').forEach(function (tile) {
+        group.querySelectorAll('.quick-tile').forEach(function (tile) {
           var hay = tile.getAttribute('data-keys');
           var match = words.every(function (w) { return hay.indexOf(w) !== -1; });
           tile.hidden = !match;
@@ -3894,17 +4025,24 @@
         if (shown) anyVisible = true;
       });
       var showAsk = isQ || (!anyVisible && raw.split(/\s+/).length >= 2);
-      if (isQ) body.querySelectorAll('.home-group').forEach(function (g) { g.hidden = true; });
-      document.getElementById('homeClubs').hidden = raw.length > 0;
-      document.getElementById('homeNoResults').hidden = anyVisible || showAsk;
+      if (isQ) body.querySelectorAll('#homeSearchRes .home-group').forEach(function (g) { g.hidden = true; });
+      document.getElementById('homeMain').hidden = raw.length > 0;
+      document.getElementById('homeSearchRes').hidden = raw.length === 0;
+      document.getElementById('homeNoResults').hidden = !raw.length || anyVisible || showAsk;
       askBox.hidden = !showAsk;
       if (showAsk) renderAskArea(raw); else askShownFor = null;
     });
-    wireStepPages(body);
+    wireStepHero(body);
+    nationalRanking().then(function (top) {
+      var k = top.findIndex(function (r) { return r.playerId === S.playerId; });
+      var el2 = body.querySelector('#homeRank'); if (el2 && k !== -1) el2.innerHTML = 'Ranglijst · <strong>#' + (k + 1) + '</strong>';
+    }).catch(function () {});
+    input.addEventListener('focus', function () { if (!input.value.trim()) document.getElementById('askSuggest').hidden = false; });
+    input.addEventListener('blur', function () { setTimeout(function () { if (!input.value.trim() && document.activeElement !== input) document.getElementById('askSuggest').hidden = true; }, 250); });
     input.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter') return;
       if (!askBox.hidden) { ev.preventDefault(); askNow(); return; }
-      var first = body.querySelector('.quick-tile:not([hidden])');
+      var first = body.querySelector('#homeSearchRes .home-group:not([hidden]) .quick-tile:not([hidden])');
       if (first) { ev.preventDefault(); if (first.target === '_blank') window.open(first.href, '_blank', 'noopener'); else location.hash = first.getAttribute('href'); }
     });
   }
@@ -4012,7 +4150,7 @@
     var events = await loadEvents(clubId);
     var rsvps = await loadMyRsvps(events.map(function (e) { return e.id; }));
     var attendees = await loadEventAttendees(events.map(function (e) { return e.id; }));
-    var tournaments = await loadActiveTournaments(clubId);
+    var tournaments = [];
     var tournamentsBody = (await Promise.all(tournaments.map(async function (t) {
       var standings = await tournamentRanking(clubId, t.startDate, t.endDate);
       var rows = standings.slice(0, 5).map(function (r, i) {
@@ -4028,15 +4166,13 @@
     body.innerHTML =
       wedstrijdenTabsHtml(clubId, 'spelen') +
       pageHeadHtml('<span class="eyebrow" style="color:' + clubAccent(clubId).bg + ';">' + esc(club.city) + '</span><h1>Spelen bij ' + esc(club.name) + (club.featured ? ' <span class="badge">Partnerclub</span>' : '') + '</h1>', 'clubSpelenMenuBtn') +
-      pendingBanner(pending) +
-      '<div class="card" id="sec-punten"><span class="eyebrow">Puntensaldo</span><div class="points-figure tnum">' + balance + '</div>' +
-        rewardProgressHtml(balance) + '</div>' +
-      '<div class="card" id="sec-baan"><div class="status-line"><div><h2>Baan huren</h2>' +
-        '<p class="muted small" style="margin:0.2rem 0 0;">Je ziet direct welke banen nog vrij zijn bij ' + esc(club.name) + '</p></div>' +
-        bookingLinkHtml(club, '', 'Baan huren', 'margin-top:0;') + '</div></div>' +
-      '<div class="card" id="sec-evenementen"><h2>Aankomende evenementen</h2>' + eventsListHtml(events, rsvps, true, attendees) + '</div>' +
-      '<div class="card" id="sec-toernooien"><h2>Toernooien</h2>' +
-        (tournamentsBody || '<p class="empty">Nog geen actief toernooi. Start er een via het ⋯-menu bovenaan.</p>') + '</div>';
+      '<div class="club-quick">' + bookingLinkHtml(club, '', 'Baan huren', 'margin:0;') +
+        '<a class="club-pts" href="#/club/' + clubId + '/spelen?sectie=punten">' + ic('star') + ' <strong class="tnum">' + balance + '</strong> punten</a></div>' +
+      tabsetHtml('clubspelen', [
+        { key: 'evenementen', label: 'Evenementen', html: '<div class="card" id="sec-evenementen">' + eventsListHtml(events, rsvps, true, attendees) + '</div>' },
+        { key: 'punten', label: 'Punten', html: '<div class="card" id="sec-punten"><span class="eyebrow">Puntensaldo</span><div class="points-figure tnum">' + balance + '</div>' + rewardProgressHtml(balance) + '</div>' },
+        { key: 'ranglijst', label: 'Clubranglijst', html: '<div class="card"><p class="small muted" style="margin-top:0;">Wie staat er bovenaan deze maand? De top 3 krijgt bonuspunten.</p><a class="btn small" href="#/club/' + clubId + '/ranglijst">Bekijk de clubranglijst</a></div>' }
+      ], 'evenementen');
 
     renderShell(clubId, body, 'spelen');
     scrollToRequestedSection();
@@ -4063,7 +4199,6 @@
     document.getElementById('clubSpelenMenuBtn').addEventListener('click', function () {
       openMenu(club.name, [
         { icon: ic('pencil'), label: 'Partij loggen', sub: 'Uitslag doorgeven bij deze club', href: '#/partij/nieuw?club=' + clubId },
-        { icon: ic('medal'), label: 'Nieuw toernooi starten', onClick: openTournamentSheet },
         { icon: ic('star'), label: 'Hoe verdien ik punten?', onClick: function () {
           openSheet('Punten bij ' + club.name,
             '<p style="margin-top:0;">Je punten zijn alleen te besteden bij ' + esc(club.name) + '.</p>' +
@@ -4330,7 +4465,13 @@
     }).join('') : '<p class="empty">Nog geen echte clubs toegevoegd.</p>';
     var body = el('<div class="stack"></div>');
     body.innerHTML =
-      pageHeadHtml('<span class="eyebrow">Ontdekken</span><h1>Padelclubs</h1><p class="muted small" style="margin:0.2rem 0 0;">' + realClubs.length + ' echte clubs in Nederland — tik voor recensies, foto\'s en website.</p>') +
+      pageHeadHtml('<span class="eyebrow">Ontdekken</span><h1>Padelclubs</h1>') +
+      (myIds.length ? '<div class="card my-club"><div class="my-club-head"><strong>' + esc(myIds.length === 1 ? S.clubsById[myIds[0]].name : 'Mijn clubs') + '</strong>' +
+          (myIds.length === 1 ? '<a class="small" href="#/clubs/' + myIds[0] + '">Clubpagina ›</a>' : '') + '</div>' +
+        '<div class="my-club-acts">' + [['padel', 'Baan huren', '#/baan-huren'], ['party', 'Evenementen', clubGoalHref('evenementen')], ['star', 'Punten', clubGoalHref('punten')],
+          ['trophy', 'Ranglijst', myIds.length === 1 ? '#/club/' + myIds[0] + '/ranglijst' : '#/ranglijst'], ['bag', 'Shop', '#/shop']].map(function (x) {
+          return '<a href="' + esc(x[2]) + '"><span class="quick-icon">' + ic(x[0]) + '</span>' + x[1] + '</a>';
+        }).join('') + '</div></div>' : '') +
       '<div class="search-bar"><input type="search" id="clubSearchInput" placeholder="Zoek een club op naam of plaats…" aria-label="Zoek een club"></div>' +
       tabsetHtml('clubkaart', [
         { key: 'kaart', icon: ic('map'), label: 'Kaart', html: '<div class="card" style="display:flex; justify-content:center;"><div class="nlmap-wrap">' +
@@ -4391,19 +4532,18 @@
         ? '<p class="small muted">Dit is een van jouw thuisclubs. <a href="#/club/' + clubId + '">Ga naar de clubmodus →</a></p>'
         : S.isGuest
           ? '<p class="small muted"><a href="#/registreren">Maak een account</a> of <a href="#/inloggen">log in</a> om deze club toe te voegen en mee te doen.</p>'
-          : '<div><button class="btn secondary small" id="joinBtn">Voeg toe als thuisclub</button><p class="small muted" style="margin-top:0.5rem;">Clubpagina\'s zijn altijd vrij te bekijken, ook zonder ze toe te voegen.</p></div>') +
-      '<div class="card"><h2>Over deze club</h2><p>' + esc(club.courtsInfo || 'Nog geen informatie toegevoegd.') + '</p>' +
-        (club.website ? '<p class="small"><a class="website-link" href="' + esc(club.website) + '" target="_blank" rel="noopener">' + ic('link') + ' ' + esc(club.website.replace(/^https?:\/\//, '')) + '</a></p>' : '') +
-        '<hr class="court-rule"><h3 style="font-size:1.05rem;">Aankomende evenementen</h3>' + eventsListHtml(events, {}, false, eventAttendees) +
-        (isHome ? '' : '<p class="small muted" style="margin-top:0.6rem;">Voeg deze club toe als thuisclub om je aan te melden voor evenementen.</p>') + '</div>' +
-      '<div class="card"><h2>Foto\'s</h2>' +
-        (photos.length ? '<div class="photo-grid">' + photos.map(function (p) { return '<img src="' + p.imageDataUrl + '" alt="">'; }).join('') + '</div>' : '<p class="empty">Nog geen foto\'s geplaatst bij deze club. Plaats een post met foto en koppel hem aan deze club om hem hier te laten verschijnen.</p>') +
-      '</div>' +
-      '<div class="card"><div class="card-head"><h2>Recensies &amp; ervaringen</h2></div>' +
-        (S.player && !S.isGuest ? '<button type="button" class="btn secondary small" id="reviewOpenBtn" style="margin:0 0 0.4rem;">' + REVIEW_BTN_LABEL + '</button>' : '') +
-        (reviews.length ? reviews.map(reviewItemHtml).join('') : '<p class="empty">Nog geen recensies of ervaringen voor deze club. Wees de eerste!</p>') +
-      '</div>' +
-      '<div class="card"><h2>Clubranglijst — ' + PERIOD_NOW + '</h2>' + rankTable(standings, null, { podium: true }) + '</div>';
+          : '<div><button class="btn secondary small" id="joinBtn">Voeg toe als thuisclub</button></div>') +
+      tabsetHtml('clubpub', [
+        { key: 'over', label: 'Over', html: '<div class="card"><p style="margin-top:0;">' + esc(club.courtsInfo || 'Nog geen informatie toegevoegd.') + '</p>' +
+          (club.website ? '<p class="small" style="margin-bottom:0;"><a class="website-link" href="' + esc(club.website) + '" target="_blank" rel="noopener">' + ic('link') + ' ' + esc(club.website.replace(/^https?:\/\//, '')) + '</a></p>' : '') + '</div>' },
+        { key: 'evenementen', label: 'Evenementen', html: '<div class="card">' + eventsListHtml(events, {}, false, eventAttendees) +
+          (isHome ? '' : '<p class="small muted" style="margin-top:0.6rem;">Voeg deze club toe als thuisclub om je aan te melden voor evenementen.</p>') + '</div>' },
+        { key: 'fotos', label: 'Foto\'s', html: '<div class="card">' + (photos.length ? '<div class="photo-grid">' + photos.map(function (p) { return '<img src="' + p.imageDataUrl + '" alt="">'; }).join('') + '</div>' : '<p class="empty">Nog geen foto\'s geplaatst bij deze club.</p>') + '</div>' },
+        { key: 'recensies', label: 'Recensies', html: '<div class="card">' +
+          (S.player && !S.isGuest ? '<button type="button" class="btn secondary small" id="reviewOpenBtn" style="margin:0 0 0.4rem;">' + REVIEW_BTN_LABEL + '</button>' : '') +
+          (reviews.length ? reviews.map(reviewItemHtml).join('') : '<p class="empty">Nog geen recensies of ervaringen voor deze club. Wees de eerste!</p>') + '</div>' },
+        { key: 'ranglijst', label: 'Ranglijst', html: '<div class="card"><p class="small muted" style="margin-top:0;">Periode ' + PERIOD_NOW + '</p>' + rankTable(standings, null, { podium: true }) + '</div>' }
+      ], 'evenementen');
 
     renderShell(null, body);
     var reviewOpenBtn = document.getElementById('reviewOpenBtn');
@@ -4563,13 +4703,8 @@
     var body = el('<div class="stack"></div>');
     body.innerHTML =
       '<h1>Tegenstander zoeken</h1>' +
-      requestsCard +
-      availabilityCard +
-      '<div class="card"><div class="card-head"><h2>Nu beschikbaar</h2>' +
-        '<button type="button" class="btn secondary small" id="filterOpenBtn2" style="margin-top:0;">' + ic('gear') + ' Filters' + (activeFilters.length ? ' (' + activeFilters.length + ')' : '') + '</button></div>' +
-        '<div id="availInviteError"></div>' +
-        '<div style="overflow-x:auto;"><table><thead><tr><th>Naam</th><th>Niveau</th><th>Waar</th><th>Wanneer</th><th>Geplaatst</th><th></th></tr></thead><tbody>' + availRows + '</tbody></table></div></div>' +
-      '<div><div class="card-head"><h2>Alle spelers</h2>' +
+      '<a class="card sm-link" href="#/meedoen">' + ic('hand') + '<span><strong>Liever meteen meespelen?</strong><span class="small muted">Bekijk open plekken in potjes op jouw niveau</span></span><span class="menu-chev">›</span></a>' +
+      '<div><div class="card-head"><h2>Spelers</h2>' +
         '<button type="button" class="btn secondary small" id="filterOpenBtn" style="margin-top:0;">' + ic('gear') + ' Filters' + (activeFilters.length ? ' (' + activeFilters.length + ')' : '') + '</button></div>' +
         (activeFilters.length ? '<div class="filter-chips">' + activeFilters.map(function (t) { return '<span class="filter-chip">' + esc(t) + '</span>'; }).join('') +
           '<a href="#/zoeken" class="small" style="align-self:center;">Wissen</a></div>' : '') +
@@ -4607,7 +4742,7 @@
       sb.querySelector('#resetFiltersBtn').addEventListener('click', function () { closeSheet(true); location.hash = '#/zoeken'; });
     }
     document.getElementById('filterOpenBtn').addEventListener('click', openFilterSheet);
-    document.getElementById('filterOpenBtn2').addEventListener('click', openFilterSheet);
+    var fob2 = document.getElementById('filterOpenBtn2'); if (fob2) fob2.addEventListener('click', openFilterSheet);
 
     function openAvailabilitySheet() {
       var a0 = myAvailability || {};
@@ -4940,6 +5075,8 @@
           ? '<p class="muted" style="margin:0.4rem 0 0;">Nog even wachten op de bevestiging van ' + esc(d.waiting.map(nameOf).join(', ')) + '. Daarna telt hij mee voor de ranglijst.</p>'
           : '<p class="muted" style="margin:0.4rem 0 0;">Telt meteen mee voor de ranglijst en staat in de feed.</p>') +
         '<div style="margin-top:0.8rem;">' + matchSetsHtml(d.match) + '</div>' +
+        '<div class="card-soft">' + levelFeedbackHtml(d.matchId) + '</div>' +
+        (mateMatchHtml(d.match.participants.map(function (p) { return p.playerId; })) ? '<div class="card-soft">' + mateMatchHtml(d.match.participants.map(function (p) { return p.playerId; })) + '</div>' : '') +
         '<div class="nx" style="margin-top:0.9rem;"><p class="nx-title">' + ic('arrow') + ' Volgende stap</p>' +
           '<a class="nx-row nx-first" href="#/feed"><span class="nx-ic">' + ic('camera') + '</span><span class="nx-main"><strong>Deel een foto of filmpje</strong><span class="small">Laat de club zien hoe het ging</span></span><span class="nx-arrow">›</span></a>' +
           '<a class="nx-row" href="#/plan/nieuw"><span class="nx-ic">' + ic('calendar') + '</span><span class="nx-main"><strong>Plan het volgende potje</strong><span class="small">Revanche of weer met dezelfde groep</span></span><span class="nx-arrow">›</span></a></div>' +
@@ -4948,7 +5085,7 @@
     }
 
     function render() {
-      if (st.done) { card.innerHTML = renderDone(); return; }
+      if (st.done) { card.innerHTML = renderDone(); wireLevelFeedback(card); wireMateMatch(card); return; }
       card.innerHTML = st.step === 0 ? renderClubStep() : st.step === 1 ? renderPlayersStep() : renderSetsStep();
     }
 
@@ -5010,7 +5147,7 @@
           await createPost({ type: 'matchResult', clubId: st.clubId, participants: participants, score: doc.score, winnerSide: winnerSide, sets: sets, rotating: rotating, guestNames: guestNames });
           await refreshMyGroupChats(true);
         }
-        st.done = { match: doc, waiting: participants.filter(function (p) { return !p.confirmed; }).map(function (p) { return p.playerId; }) };
+        st.done = { matchId: matchRef.id, match: doc, waiting: participants.filter(function (p) { return !p.confirmed; }).map(function (p) { return p.playerId; }) };
         st.error = '';
         render();
       } catch (e) {
@@ -5104,8 +5241,13 @@
         '<button class="btn danger small" data-act="dispute" data-id="' + row.id + '">Afwijzen</button></div></div>';
     }).join('') : '<p class="empty">Geen partijen die op jouw bevestiging wachten.</p>';
 
-    body.innerHTML = '<h1>Te bevestigen partijen</h1>' + cardsHtml;
+    var jc = S._justConfirmed; S._justConfirmed = null;
+    body.innerHTML = '<h1>Te bevestigen partijen</h1>' +
+      (jc ? '<div class="card"><strong>' + ic('check') + ' Bevestigd!</strong><p class="small muted" style="margin:0.2rem 0 0.7rem;">Telt mee voor de ranglijst zodra iedereen bevestigd heeft.</p>' +
+        '<div class="card-soft">' + levelFeedbackHtml(jc.id) + '</div>' + (mateMatchHtml(jc.ids) ? '<div class="card-soft">' + mateMatchHtml(jc.ids) + '</div>' : '') + '</div>' : '') +
+      cardsHtml;
     renderShell(null, body, 'spelen');
+    wireLevelFeedback(body); wireMateMatch(body);
 
     body.querySelectorAll('button[data-act]').forEach(function (btn) {
       btn.addEventListener('click', async function () {
@@ -5118,6 +5260,7 @@
           var allConfirmed = m.participants.every(function (p) { return p.confirmed; });
           await doc.update({ participants: m.participants, status: allConfirmed ? 'confirmed' : 'pending' });
           if (allConfirmed && m.planCode) { try { await S.db.doc('plannen/' + m.planCode).update({ matchConfirmed: true }); } catch (e) {} }
+          S._justConfirmed = { id: id, ids: m.participants.map(function (p) { return p.playerId; }) };
           if (allConfirmed) {
             await createPost({
               authorId: m.submittedBy, type: 'matchResult', clubId: m.clubId,
@@ -5148,33 +5291,29 @@
         '<span class="player-card-level tnum" style="margin:0;" title="Niveau">' + fmtLevel(S.player.level) + '</span>' +
       '</div>' +
       (stats.played
-        ? '<div class="card"><h2>Mijn prestaties</h2>' +
-          '<div class="grid-2" style="grid-template-columns:1fr 1fr;">' +
-          '<div><span class="eyebrow">Record</span><div class="points-figure tnum" style="font-size:1.7rem;">' + stats.wins + '–' + stats.losses + '</div><p class="muted small" style="margin:0.2rem 0 0;">gewonnen–verloren</p></div>' +
-          '<div><span class="eyebrow">Langste reeks</span><div class="points-figure tnum" style="font-size:1.7rem;">' + stats.longestStreak + '</div><p class="muted small" style="margin:0.2rem 0 0;">overwinningen op rij</p></div>' +
-          '</div>' +
-          (stats.bestWinLabel ? '<p class="small" style="margin-top:0.9rem;">' + ic('trophy') + ' Beste overwinning: tegen <strong>' + esc(stats.bestWinLabel) + '</strong> (niveau ' + stats.bestWinLevel.toFixed(1) + ')</p>' : '') +
-          '</div>'
+        ? '<div class="card prof-stats"><div><strong class="tnum">' + stats.wins + '–' + stats.losses + '</strong><span>gewonnen–verloren</span></div>' +
+          '<div><strong class="tnum">' + stats.longestStreak + '</strong><span>langste reeks</span></div>' +
+          (stats.bestWinLabel ? '<div><strong>' + ic('trophy') + '</strong><span>beste zege: ' + esc(stats.bestWinLabel.split(' ')[0]) + ' (' + stats.bestWinLevel.toFixed(1) + ')</span></div>' : '') + '</div>'
         : '') +
-      '<div class="card"><h2>Mijn foto\'s</h2>' +
+      '<div id="profStarter"></div>' +
+      '<details class="acc card-acc"><summary>' + ic('camera') + ' Mijn foto\'s<span class="acc-meta">' + myPhotos.length + '</span></summary><div class="acc-body">' +
         (myPhotos.length
           ? '<div class="photo-grid">' + myPhotos.map(function (p) {
               return '<div class="photo-tile"><img src="' + p.imageDataUrl + '" alt="">' +
                 '<button type="button" class="deletePhotoBtn" data-post="' + esc(p.id) + '" title="Foto verwijderen" aria-label="Foto verwijderen">✕</button></div>';
             }).join('') + '</div>'
-          : '<p class="empty">Je hebt nog geen foto\'s geplaatst. Plaats er een via de feed.</p>') +
-      '</div>' +
-      '<div><p class="home-section-title" style="margin:0 0 0.5rem;">Instellingen</p>' +
+          : '<p class="empty" style="padding:0;">Je hebt nog geen foto\'s geplaatst. Plaats er een via de feed.</p>') +
+      '</div></details>' +
       '<div class="card settings-card"><div class="menu-list">' +
         settingsRow('gegevens', ic('user'), 'Mijn gegevens', 'Naam, gebruikersnaam, niveau, woonplaats') +
         settingsRow('clubs', ic('padel'), 'Mijn clubs', homeCount ? homeCount + (homeCount === 1 ? ' thuisclub' : ' thuisclubs') + ' · voorkeurstijden' : 'Nog geen thuisclub') +
         settingsRow('privacy', ic('lock'), 'Privacy', (S.player.discoverable === false ? 'Niet vindbaar' : 'Vindbaar') + ' · ' + (S.player.rankingOptOut ? 'niet op ranglijst' : 'op ranglijst') + ' · ' + (S.player.recommendable === false ? 'niet aanbevolen' : 'aanbevolen')) +
         settingsRow('mijndata', ic('doc'), 'Mijn gegevens downloaden of verwijderen', 'Inzien, downloaden, account verwijderen') +
         (amOwner ? settingsRow('eigenaar', ic('chart'), 'Eigenaar-dashboard', 'Alleen voor jou: statistieken en clubrapporten') : '') +
-        settingsRow('shop', ic('bag'), 'Padelshop', 'Bestellingen en korting') +
         settingsRow('logout', ic('logout'), 'Uitloggen', '', true) +
-      '</div></div></div>';
+      '</div></div>';
     renderShell(null, body, 'profiel');
+    loadMyMatches().then(function (ms) { var b = body.querySelector('#profStarter'); if (b) b.innerHTML = starterCardHtml(ms.length); }).catch(function () {});
 
     function settingsRow(act, icon, label, sub, danger) {
       return '<button type="button" class="menu-item' + (danger ? ' danger' : '') + '" data-act="' + act + '">' +
@@ -5194,6 +5333,7 @@
           var label = l + (l === '10.0' ? ' — net begonnen / nog nooit gespeeld' : l === '1.0' ? ' — hoogste niveau (prof)' : '');
           return '<option value="' + l + '"' + (fmtLevel(S.player.level) === l ? ' selected' : '') + '>' + label + '</option>';
         }).join('') + '</select>' +
+        '<button type="button" class="linkbtn" id="pdLcBtn" style="margin-top:0.4rem;">Twijfel je? Doe de niveau-check</button><div id="pdLc" class="lc-box" hidden></div>' +
         '<label for="pd_city">Woonplaats</label><input type="text" id="pd_city" name="city" value="' + esc(S.player.city) + '" required>' +
         '<div class="grid-2" style="gap:0 0.8rem;">' +
         '<div><label for="pd_age">Leeftijd <span class="muted" style="font-weight:400;">(optioneel)</span></label>' +
@@ -5210,6 +5350,10 @@
         '<button class="btn small" type="submit" style="margin-top:1.1rem;">Opslaan</button>' +
         '</form>');
       var styleState = { playStyle: S.player.playStyle || '', courtSide: S.player.courtSide || '' };
+      sb.querySelector('#pdLcBtn').addEventListener('click', function () {
+        var lb = sb.querySelector('#pdLc'); lb.hidden = false; this.hidden = true;
+        mountLevelCheck(lb, function (lvl) { sb.querySelector('#pd_level').value = fmtLevel(lvl); lb.innerHTML = '<p class="small" style="margin:0;"><strong>✓ Niveau ' + fmtLevel(lvl) + ' ingevuld.</strong> Tik op Opslaan.</p>'; });
+      });
       wireChipChoice(sb, 'playStyle', function (v) { styleState.playStyle = v; });
       wireChipChoice(sb, 'courtSide', function (v) { styleState.courtSide = v; });
       sb.querySelector('#pdForm').addEventListener('submit', async function (ev) {
@@ -5342,8 +5486,12 @@
   // ---------- feed-views ----------
 
   async function viewFeed(params) {
-    var tab = params.get('tab') === 'volgen' ? 'volgen' : 'ontdekken';
+    var feedClub = params.get('club') && S.clubsById[params.get('club')] ? params.get('club') : null;
+    var myClubIds = S.player ? (S.player.homeClubIds || []).filter(function (id) { return S.clubsById[id]; }) : [];
+    if (params.get('tab') === 'club' && !feedClub && myClubIds.length) feedClub = myClubIds[0];
+    var tab = feedClub ? 'club' : params.get('tab') === 'volgen' ? 'volgen' : 'ontdekken';
     var posts = await loadPosts(null);
+    if (feedClub) posts = posts.filter(function (p) { return p.clubId === feedClub; });
     if (tab === 'volgen' && S.player) {
       var following = S.player.followingIds || [];
       posts = posts.filter(function (p) { return following.indexOf(p.authorId) !== -1; });
@@ -5369,12 +5517,13 @@
     var tabsHtml = '<div class="subtabs">' +
       '<a href="#/feed?tab=ontdekken" class="' + (tab === 'ontdekken' ? 'active' : '') + '">Ontdekken</a>' +
       (S.player ? '<a href="#/feed?tab=volgen" class="' + (tab === 'volgen' ? 'active' : '') + '">Volgend</a>' : '') +
+      (feedClub || myClubIds.length ? '<a href="#/feed?club=' + (feedClub || myClubIds[0]) + '" class="' + (tab === 'club' ? 'active' : '') + '">' + esc(S.clubsById[feedClub || myClubIds[0]].name) + '</a>' : '') +
       '</div>';
     var body = el('<div class="stack"></div>');
     body.innerHTML =
       (S.isGuest ? '<div class="banner warn">Je kijkt als gast — <a href="#/registreren">maak een account</a> om te posten of te volgen.</div>' : '') +
       composerHtml + tabsHtml +
-      (posts.length ? posts.map(postCard).join('') : '<p class="empty">' + (tab === 'volgen' ? 'Je volgt nog niemand, of niemand die je volgt heeft al gepost.' : 'Nog geen posts.') + '</p>');
+      (posts.length ? posts.map(postCard).join('') : '<p class="empty">' + (tab === 'volgen' ? 'Je volgt nog niemand, of niemand die je volgt heeft al gepost.' : tab === 'club' ? 'Nog geen posts bij deze club. Plaats er een en kies de club bij "Gaat dit over een club?".' : 'Nog geen posts.') + '</p>');
     renderShell('algemeen', body, 'feed');
 
     var composerToggle = document.getElementById('composerToggle');
@@ -6134,6 +6283,7 @@
         var label = l + (l === '10.0' ? ' — net begonnen / nog nooit gespeeld' : l === '1.0' ? ' — hoogste niveau (prof)' : '');
         return '<option value="' + l + '">' + label + '</option>';
       }).join('') + '</select>' +
+      '<button type="button" class="linkbtn" id="obLcBtn" style="margin-top:0.4rem;">Weet je het niet? Doe de niveau-check (5 tikvragen)</button><div id="obLc" class="lc-box" hidden></div>' +
       '<label for="city">Waar kom je vandaan?</label><input type="text" id="city" name="city" placeholder="Bijv. Utrecht" required>' +
       '<label for="age">Wat is je leeftijd?</label>' +
       '<p class="hint" style="margin:0 0 0.3rem;">Smash is voor spelers vanaf ' + MIN_AGE + ' jaar.</p>' +
@@ -6148,6 +6298,10 @@
     app.appendChild(wrap);
 
     document.getElementById('obPrivacy').addEventListener('click', function (ev) { ev.preventDefault(); openPrivacySheetInfo(); });
+    document.getElementById('obLcBtn').addEventListener('click', function () {
+      var lb = document.getElementById('obLc'); lb.hidden = false; this.hidden = true;
+      mountLevelCheck(lb, function (lvl) { document.getElementById('level').value = fmtLevel(lvl); lb.innerHTML = '<p class="small" style="margin:0;"><strong>✓ Niveau ' + fmtLevel(lvl) + ' ingevuld.</strong> Je kunt het hierboven nog aanpassen.</p>'; });
+    });
     var checkWrap = document.getElementById('clubChecks');
     sortedClubs().forEach(function (c) {
       checkWrap.appendChild(el('<label><input type="checkbox" name="club" value="' + c.id + '"> ' + esc(c.name) + ' (' + esc(c.city) + ')</label>'));
@@ -7249,6 +7403,7 @@
           (clubId ? '<span class="small">' + ic('pin') + ' ' + esc(clubLabel(clubId)) + (ch.court ? ' · ' + ic('padel') + ' ' + esc(ch.court) : '') + '</span>' : '') +
           (row.ok.length ? '<p class="small muted" style="margin:0.3rem 0 0;">Met ' + esc(row.ok.map(function (x) { return x.id === myId ? 'jij' : x.name; }).join(', ')) + '</p>' : '') +
           '<div class="ps-actions"><a class="btn whatsapp small" href="' + esc(waHref(shareTxt)) + '" target="_blank" rel="noopener">Deel in WhatsApp</a></div>' +
+          openSpotsBlockHtml(plan, isOrganizer, row.ok.length) +
           '<p class="small muted" style="margin:0.45rem 0 0;">Na afloop vul je hier met één tik de uitslag in.</p>');
       } else add('todo', 'Spelen', whenTxt, '');
       // 6 · uitslag
@@ -7313,6 +7468,7 @@
         sb.querySelector('#bsBooked').addEventListener('click', function () { this.disabled = true; done(null); });
         sb.querySelectorAll('[data-bcourt]').forEach(function (cb) { cb.addEventListener('click', function () { cb.disabled = true; done(cb.getAttribute('data-bcourt')); }); });
       });
+      wireOpenSpots(box, plan, code);
       var nc = box.querySelector('[data-act=nocourt]');
       if (nc) nc.addEventListener('click', async function () {
         var c = Object.assign({}, plan.chosen); delete c.court; delete c.booked;
@@ -7688,11 +7844,9 @@
     list.filter(function (p) { return planNeedsResult(p) && planMatchStart(p).getTime() > weekAgo; }).slice(0, 2).forEach(function (p) {
       items.push({ icon: ic('padel'), t: 'Hoe ging het? Vul de uitslag in', sub: p.title + ' · ' + fmtPlanDay(p.chosen.date), href: planResultHref(p) });
     });
+    (ctx.extra || []).forEach(function (it) { items.push(it); });
     (ctx.invites || []).forEach(function (p) {
       items.push({ icon: ic('calendar'), t: 'Tik aan wanneer je kunt', sub: (p.organizerName || '').split(' ')[0] + ' nodigt je uit: ' + p.title, href: '#/plan/' + p.code });
-    });
-    (ctx.requests || []).forEach(function (r) {
-      items.push({ icon: ic('users'), t: 'Samen beschikbaar staan?', sub: nameOf(r.playerId) + ' vraagt het je', href: '#/zoeken' });
     });
     var mine = list.filter(function (p) { return p.organizerId === me; });
     mine.filter(function (p) { return p.chosen && !p.chosen.court && !p.chosen.booked && (p.chosen.clubId || p.clubId) && !planMatchOver(p); }).forEach(function (p) {
@@ -7713,14 +7867,588 @@
       items.push({ icon: ic('calendar'), t: 'Plan je volgende potje', sub: 'Nodig vrienden uit — iedereen tikt aan wanneer hij kan', href: '#/plan/nieuw' });
       items.push({ icon: ic('search'), t: 'Of zoek een tegenstander', sub: 'Spelers op jouw niveau in de buurt', href: '#/zoeken', soft: true });
     }
-    box.innerHTML = '<div class="card nx"><p class="nx-title">' + ic('arrow') + ' Nu te doen</p>' + items.slice(0, 4).map(function (it, i) {
+    box.innerHTML = '<div class="card nx"><p class="nx-title">' + ic('arrow') + ' Nu te doen</p>' + items.slice(0, 3).map(function (it, i) {
       return '<a class="nx-row' + (i === 0 && !it.soft ? ' nx-first' : '') + '" href="' + esc(it.href) + '"><span class="nx-ic">' + it.icon + '</span>' +
         '<span class="nx-main"><strong>' + esc(it.t) + '</strong><span class="small">' + esc(it.sub) + '</span></span><span class="nx-arrow">›</span></a>';
-    }).join('') + (items.length > 4 ? '<p class="small muted" style="margin:0.4rem 0 0;">+ ' + (items.length - 4) + ' meer onder Spelen</p>' : '') + '</div>';
+    }).join('') + (items.length > 3 ? '<a class="small home-more-link" href="#/spelen">+ ' + (items.length - 3) + ' meer onder Spelen ›</a>' : '') + '</div>';
+  }
+
+  // ======================================================================
+  // Voor de af-en-toe-speler: aansluiting, niveau, flexibel, beter worden, terugkomen
+  // ======================================================================
+
+  // ---------- niveau-check: 5 tikvragen -> startniveau (10 = net begonnen, 1 = prof) ----------
+  var LEVEL_CHECK_Q = [
+    { q: 'Hoe lang speel je al padel?', a: ['Nog nooit', 'Minder dan 6 maanden', '6 maanden – 2 jaar', 'Langer dan 2 jaar'] },
+    { q: 'Hoe vaak speel je?', a: ['Minder dan 1× per maand', '1–3× per maand', 'Elke week', 'Meerdere keren per week'] },
+    { q: 'Heb je een andere racketsport gespeeld?', a: ['Nee', 'Ja, voor de lol', 'Ja, in competitie', 'Ja, op hoog niveau'] },
+    { q: 'Lukt het om de bal na de achterwand terug te slaan?', a: ['Nog niet', 'Soms', 'Meestal', 'Altijd, ook aanvallend'] },
+    { q: 'Hoe gaat je bandeja of smash?', a: ['Ken ik nog niet', 'Ik probeer het', 'Gaat goed', 'Ook vibora en smash x3'] }
+  ];
+  function levelFromScore(score) {
+    var max = LEVEL_CHECK_Q.length * 3;
+    var lvl = 10 - (score / max) * 7.5;               // tussen 10 en 2,5
+    return Math.max(1, Math.min(10, Math.round(lvl * 2) / 2));
+  }
+  function mountLevelCheck(box, onDone) {
+    var answers = [];
+    function draw() {
+      var i = answers.length;
+      if (i >= LEVEL_CHECK_Q.length) {
+        var lvl = levelFromScore(answers.reduce(function (a, b) { return a + b; }, 0));
+        box.innerHTML = '<div class="lc-done"><span class="small muted">Jouw startniveau</span><strong class="lc-level tnum">' + fmtLevel(lvl) + '</strong>' +
+          '<span class="small">' + esc(levelWords(lvl)) + '. Na elk potje vragen we kort of het niveau klopte — zo wordt het steeds preciezer.</span>' +
+          '<div class="ps-actions"><button type="button" class="btn small" data-lc="ok">Gebruik dit niveau</button><button type="button" class="linkbtn" data-lc="redo">Opnieuw</button></div></div>';
+        box.querySelector('[data-lc=ok]').addEventListener('click', function () { onDone(lvl); });
+        box.querySelector('[data-lc=redo]').addEventListener('click', function () { answers = []; draw(); });
+        return;
+      }
+      var Q = LEVEL_CHECK_Q[i];
+      box.innerHTML = '<div class="lc"><div class="lc-top"><span class="sp-num">Vraag ' + (i + 1) + ' van ' + LEVEL_CHECK_Q.length + '</span>' +
+        (i ? '<button type="button" class="linkbtn" data-lc="back">‹ Terug</button>' : '') + '</div>' +
+        '<p class="lc-q">' + esc(Q.q) + '</p><div class="lc-opts">' +
+        Q.a.map(function (t, j) { return '<button type="button" class="chip" data-lca="' + j + '">' + esc(t) + '</button>'; }).join('') + '</div></div>';
+      box.querySelectorAll('[data-lca]').forEach(function (b) {
+        b.addEventListener('click', function () { answers.push(Number(b.getAttribute('data-lca'))); draw(); });
+      });
+      var bk = box.querySelector('[data-lc=back]');
+      if (bk) bk.addEventListener('click', function () { answers.pop(); draw(); });
+    }
+    draw();
+  }
+  function levelWords(l) {
+    l = Number(l);
+    return l >= 8.5 ? 'Beginner' : l >= 6.5 ? 'Gevorderde beginner' : l >= 4.5 ? 'Gemiddeld niveau' : l >= 2.5 ? 'Gevorderd' : 'Topniveau';
+  }
+  function levelFits(otherLevel, beginnersWelcome) {
+    if (!S.player || S.player.level == null) return true;
+    if (beginnersWelcome && Number(S.player.level) >= 7) return true;
+    return Math.abs(Number(S.player.level) - Number(otherLevel)) <= 1.5;
+  }
+
+  // ---------- "Was het niveau goed?" na een potje ----------
+  function levelFeedbackHtml(matchId) {
+    if (!S.player || !matchId) return '';
+    var given = (S.player.levelFb || {})[matchId];
+    return '<div class="lf" data-lf-match="' + esc(matchId) + '"><p class="nx-title" style="margin:0 0 0.4rem;">Was het niveau goed?</p>' +
+      (given ? '<p class="small muted" style="margin:0;">✓ Bedankt! ' + esc(given) + '</p>' :
+      '<div class="chip-row"><button type="button" class="chip" data-lf="-1">Te makkelijk</button><button type="button" class="chip" data-lf="0">Precies goed</button><button type="button" class="chip" data-lf="1">Te moeilijk</button></div>') + '</div>';
+  }
+  function wireLevelFeedback(root) {
+    root.querySelectorAll('.lf').forEach(function (box) {
+      box.querySelectorAll('[data-lf]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var v = Number(b.getAttribute('data-lf')), mid = box.getAttribute('data-lf-match');
+          var nudge = (S.player.levelNudge || 0) + v, level = Number(S.player.level || 10), msg = 'We houden er rekening mee bij je volgende matches.';
+          if (v === 0) nudge = 0;
+          if (Math.abs(nudge) >= 2) {
+            level = Math.max(1, Math.min(10, level + (nudge < 0 ? -0.5 : 0.5)));
+            nudge = 0;
+            msg = 'Je niveau is aangepast naar ' + fmtLevel(level) + '.';
+          }
+          var fb = Object.assign({}, S.player.levelFb || {}); fb[mid] = msg;
+          var keys = Object.keys(fb); if (keys.length > 40) delete fb[keys[0]];
+          try { await updatePlayer({ levelNudge: nudge, level: level, levelFb: fb }); } catch (e) {}
+          box.innerHTML = '<p class="nx-title" style="margin:0 0 0.2rem;">Was het niveau goed?</p><p class="small muted" style="margin:0;">✓ Bedankt! ' + esc(msg) + '</p>';
+        });
+      });
+    });
+  }
+
+  // ---------- maatje-match: medespelers in je vriendengroep zetten ----------
+  function mateMatchHtml(participantIds) {
+    var ids = (participantIds || []).filter(function (id) { return id !== S.playerId && !isGuestId(id) && S.playersById[id]; });
+    if (!ids.length) return '';
+    return '<div class="mm" data-mm="' + esc(ids.join(',')) + '"><p class="nx-title" style="margin:0 0 0.2rem;">' + ic('users') + ' Leuk gespeeld?</p>' +
+      '<p class="small muted" style="margin:0 0 0.5rem;">Zet ' + esc(ids.map(function (id) { return nameOf(id).split(' ')[0]; }).join(', ')) + ' in je vriendengroep — dan plan je het volgende potje met één tik.</p>' +
+      '<button type="button" class="btn small" data-mm-add>Maatjes toevoegen</button></div>';
+  }
+  function wireMateMatch(root) {
+    root.querySelectorAll('.mm').forEach(function (box) {
+      var btn = box.querySelector('[data-mm-add]'); if (!btn) return;
+      var ids = box.getAttribute('data-mm').split(',');
+      btn.addEventListener('click', async function () {
+        var groups = await loadMyFriendGroups();
+        async function addTo(gid, name) {
+          var added = 0;
+          for (var i = 0; i < ids.length; i++) { try { await addFriendGroupMemberById(gid, ids[i]); added++; } catch (e) {} }
+          closeSheet();
+          box.innerHTML = '<p class="small" style="margin:0;"><strong>✓ ' + (added ? 'Toegevoegd aan "' + esc(name) + '"' : 'Ze zaten al in "' + esc(name) + '"') + '</strong> · <a href="#/ranglijst?tab=vrienden">Bekijk groep</a></p>';
+        }
+        openMenu('In welke vriendengroep?', groups.map(function (g) {
+          return { icon: ic('users'), label: g.name, sub: (g.memberIds || []).length + ' leden', onClick: function () { addTo(g.id, g.name); } };
+        }).concat([{ icon: ic('plus'), label: 'Nieuwe groep: "Mijn padelmaatjes"', sub: 'Met eigen ranglijst en groepschat', onClick: async function () {
+          var gid = await createFriendGroup('Mijn padelmaatjes'); addTo(gid, 'Mijn padelmaatjes');
+        } }]));
+      });
+    });
+  }
+
+  // ---------- open plekken: "Speel mee" ----------
+  function planChosenKey(plan) {
+    var ch = plan.chosen;
+    return ch.date + '|' + ch.time + (pollClubQ(plan) && ch.clubId ? '|' + ch.clubId : '');
+  }
+  async function loadOpenPlans() {
+    var out = [];
+    try {
+      (await S.db.collection('plannen').where('mode', '==', 'poll').get()).docs.forEach(function (d) {
+        var p = d.data();
+        if (p.openSpots > 0 && p.chosen && !planMatchOver(p) && p.organizerId !== S.playerId && (p.joinIds || []).indexOf(S.playerId) === -1) out.push(p);
+      });
+    } catch (e) {}
+    out.sort(function (a, b) { return planMatchStart(a) - planMatchStart(b); });
+    return out;
+  }
+  function openPlanCardHtml(p) {
+    var cid = p.chosen.clubId || p.clubId, fits = levelFits(p.openLevel, p.openBeginners);
+    return '<div class="card om"><div class="om-top"><span class="om-spots">' + p.openSpots + ' plek' + (p.openSpots === 1 ? '' : 'ken') + ' vrij</span>' +
+      (p.openBeginners ? '<span class="om-tag">Beginners welkom</span>' : '') + (fits ? '<span class="om-tag ok">Past bij jouw niveau</span>' : '') + '</div>' +
+      '<strong class="om-when">' + esc(fmtPlanDay(p.chosen.date, true) + ' · ' + p.chosen.time + '–' + planEndTime(p.chosen.time)) + '</strong>' +
+      '<span class="small">' + (cid ? ic('pin') + ' ' + esc(clubLabel(cid)) : '') + (p.chosen.court ? ' · ' + esc(p.chosen.court) : '') + '</span>' +
+      '<span class="small muted">Van ' + esc((p.organizerName || '').split(' ')[0]) + ' · niveau rond ' + esc(fmtLevel(p.openLevel || 5)) + ' (' + esc(levelWords(p.openLevel || 5)) + ')</span>' +
+      '<button type="button" class="btn small" data-join="' + esc(p.code) + '" style="margin-top:0.6rem;">Ik doe mee</button></div>';
+  }
+  async function joinOpenPlan(code) {
+    var snap = await S.db.doc('plannen/' + code).get(); if (!snap.exists) return false;
+    var p = snap.data();
+    if (!(p.openSpots > 0) || !p.chosen) return false;
+    var join = (p.joinIds || []).concat([S.playerId]);
+    var inv = (p.invitedIds || []).indexOf(S.playerId) === -1 ? (p.invitedIds || []).concat([S.playerId]) : p.invitedIds;
+    await S.db.doc('plannen/' + code).update({ joinIds: join, invitedIds: inv, openSpots: p.openSpots - 1 });
+    var ch = p.chosen;
+    await S.db.doc('plannen/' + code + '/reacties/' + S.playerId).set({
+      name: S.player.name || S.player.username, playerId: S.playerId, slots: [planChosenKey(p)], days: [ch.date], times: [ch.time],
+      clubs: ch.clubId ? [ch.clubId] : [], none: false, joined: true, updatedAt: new Date().toISOString()
+    });
+    try {
+      await S.db.collection('messages').add({
+        conversationId: convId(S.playerId, p.organizerId), senderId: S.playerId, recipientId: p.organizerId,
+        text: '🙋 Ik doe mee met "' + p.title + '" (' + fmtPlanDay(ch.date, true) + ' ' + ch.time + ') via een open plek. Tot dan!',
+        imageDataUrl: null, videoUrl: null, planCode: code, createdAt: new Date().toISOString()
+      });
+    } catch (e) {}
+    return true;
+  }
+  async function viewSpeelMee(params) {
+    var filter = params && params.get('f') || 'niveau';
+    var list = await loadOpenPlans();
+    var shown = list.filter(function (p) {
+      return filter === 'alles' ? true : filter === 'beginners' ? p.openBeginners : levelFits(p.openLevel, p.openBeginners);
+    });
+    var body = el('<div class="stack"></div>');
+    body.innerHTML = pageHeadHtml('<span class="eyebrow">Open plekken</span><h1>Speel mee</h1><p class="muted small" style="margin:0.3rem 0 0;">Potjes waar nog iemand bij kan. Tik op "Ik doe mee" en je zit erin — je hoeft niemand te kennen.</p>') +
+      '<div class="seg">' + [['niveau', 'Mijn niveau'], ['beginners', 'Beginners welkom'], ['alles', 'Alles']].map(function (x) {
+        return '<button type="button" data-f="' + x[0] + '" class="' + (filter === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+      }).join('') + '</div>' +
+      (shown.length ? shown.map(openPlanCardHtml).join('') :
+        '<div class="card"><p style="margin:0;font-weight:700;">Nu even geen open plekken' + (filter === 'alles' ? '' : ' voor dit filter') + '.</p>' +
+        '<p class="small muted" style="margin:0.3rem 0 0.7rem;">Organiseer zelf een potje en zet het open — dan vinden anderen jou.</p>' +
+        '<a class="btn small" href="#/plan/nieuw">' + ic('calendar') + ' Potje plannen</a> <a class="btn secondary small" href="#/zoeken">Speler zoeken</a></div>') +
+      '<p class="small muted">Zelf een plek over? Open je potje via de planning, bij stap 5 "Spelen".</p>';
+    renderShell(null, body, 'spelen');
+    body.querySelectorAll('[data-f]').forEach(function (b) {
+      b.addEventListener('click', function () { location.hash = '#/meedoen?f=' + b.getAttribute('data-f'); });
+    });
+    body.querySelectorAll('[data-join]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        b.disabled = true; b.textContent = 'Even geduld…';
+        var ok = false; try { ok = await joinOpenPlan(b.getAttribute('data-join')); } catch (e) {}
+        if (ok) location.hash = '#/plan/' + b.getAttribute('data-join');
+        else { b.textContent = 'Helaas, net vol'; }
+      });
+    });
+  }
+  // blok in stap 5 van een planning (organisator): plekken open zetten
+  function openSpotsBlockHtml(plan, isOrganizer, okCount) {
+    var joined = (plan.joinIds || []).map(function (id) { return nameOf(id).split(' ')[0]; });
+    var html = joined.length ? '<p class="small" style="margin:0.5rem 0 0;">' + ic('users') + ' Via open plek: <strong>' + esc(joined.join(', ')) + '</strong></p>' : '';
+    if (!isOrganizer) return html;
+    if (plan.openSpots > 0) return html + '<div class="om-live"><span>📣 Open voor anderen · <strong>' + plan.openSpots + '</strong> plek' + (plan.openSpots === 1 ? '' : 'ken') + ' vrij' + (plan.openBeginners ? ' · beginners welkom' : '') + '</span>' +
+      '<button type="button" class="linkbtn" data-act="closespots">Sluiten</button></div>';
+    return html + '<button type="button" class="btn secondary small" data-act="openspots" data-free="' + Math.max(1, (plan.needed || 4) - okCount) + '" style="margin-top:0.6rem;">' + ic('users') + ' Plek vrij? Open voor anderen</button>';
+  }
+  function wireOpenSpots(box, plan, code) {
+    var os = box.querySelector('[data-act=openspots]');
+    if (os) os.addEventListener('click', function () {
+      var st = { n: Number(os.getAttribute('data-free')) || 1, beg: false };
+      var sb = openSheet('Open voor anderen',
+        '<p class="small muted" style="margin:0 0 0.6rem;">Spelers op jouw niveau zien je potje bij "Speel mee" en krijgen een seintje als het binnenkort is.</p>' +
+        '<span class="field-label">Hoeveel plekken zijn er vrij?</span><div class="chip-row" id="osN">' + [1, 2, 3].map(function (n) { return '<button type="button" class="chip' + (n === st.n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
+        '<span class="field-label">Wie mag er meedoen?</span><div class="chip-row" id="osB"><button type="button" class="chip on" data-b="0">Rond mijn niveau (' + esc(fmtLevel(S.player.level || 5)) + ')</button><button type="button" class="chip" data-b="1">Beginners ook welkom</button></div>' +
+        '<button type="button" class="btn" id="osGo" style="width:100%;justify-content:center;">Open zetten</button>');
+      sb.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { st.n = Number(b.getAttribute('data-n')); sb.querySelectorAll('[data-n]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+      sb.querySelectorAll('[data-b]').forEach(function (b) { b.addEventListener('click', function () { st.beg = b.getAttribute('data-b') === '1'; sb.querySelectorAll('[data-b]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+      sb.querySelector('#osGo').addEventListener('click', async function () {
+        this.disabled = true;
+        try { await S.db.doc('plannen/' + code).update({ openSpots: st.n, openLevel: Number(S.player.level || 5), openBeginners: st.beg }); closeSheet(); } catch (e) { this.disabled = false; }
+      });
+    });
+    var cs = box.querySelector('[data-act=closespots]');
+    if (cs) cs.addEventListener('click', async function () { try { await S.db.doc('plannen/' + code).update({ openSpots: 0 }); } catch (e) {} });
+  }
+
+  // ---------- mijn partijen tellen (voor starterbonus, lang-niet-gespeeld, lid-worden) ----------
+  async function loadMyMatches() {
+    var out = [];
+    try {
+      (await S.db.collection('matches').get()).docs.forEach(function (d) {
+        var m = d.data();
+        if (m.status === 'disputed') return;
+        if ((m.participants || []).some(function (p) { return p.playerId === S.playerId; })) out.push(Object.assign({ id: d.id }, m));
+      });
+    } catch (e) {}
+    out.sort(function (a, b) { return (a.playedAt || a.createdAt || '').localeCompare(b.playedAt || b.createdAt || ''); });
+    return out;
+  }
+
+  // ---------- starterbonus: extra punten voor je 2e, 3e en 5e potje ----------
+  var STARTER_BONUS = [{ n: 2, pts: 20 }, { n: 3, pts: 30 }, { n: 5, pts: 50 }];
+  async function awardStarterBonus(matches) {
+    for (var i = 0; i < STARTER_BONUS.length; i++) {
+      var B = STARTER_BONUS[i], m = matches[B.n - 1]; if (!m || !m.clubId) continue;
+      var id = 'starter-' + S.playerId.replace(/[^a-zA-Z0-9]/g, '_') + '-' + B.n;
+      try {
+        var ex = await S.db.doc('pointsLedger/' + id).get();
+        if (!ex.exists) await S.db.doc('pointsLedger/' + id).set({ clubId: m.clubId, playerId: S.playerId, amount: B.pts, reason: 'starter_bonus_' + B.n, createdAt: new Date().toISOString() });
+      } catch (e) {}
+    }
+  }
+  function starterCardHtml(count) {
+    if (count >= 5) return '';
+    var next = STARTER_BONUS.filter(function (b) { return b.n > count; })[0];
+    return '<div class="card sb"><div class="sg-head"><strong>' + ic('star') + ' Startersbonus</strong><span class="ps-count">' + count + ' van 5 potjes</span></div>' +
+      '<div class="sb-dots">' + [1, 2, 3, 4, 5].map(function (n) {
+        var b = STARTER_BONUS.filter(function (x) { return x.n === n; })[0];
+        return '<span class="' + (n <= count ? 'on' : '') + '">' + (b ? '+' + b.pts : n) + '</span>';
+      }).join('') + '</div>' +
+      '<p class="small muted" style="margin:0.45rem 0 0;">' + (next ? 'Speel je ' + next.n + 'e potje en krijg <strong>+' + next.pts + ' punten</strong> extra. ' : '') + 'Je eerste 5 potjes tellen dubbel op weg naar je eerste beloning.</p></div>';
+  }
+
+  // ---------- lid worden: na 3 keer spelen bij een club die (nog) niet je thuisclub is ----------
+  function memberNudgeClub(matches) {
+    var home = S.player.homeClubIds || [], cnt = {};
+    matches.forEach(function (m) { if (m.clubId && home.indexOf(m.clubId) === -1) cnt[m.clubId] = (cnt[m.clubId] || 0) + 1; });
+    var cid = Object.keys(cnt).filter(function (k) { return cnt[k] >= 3 && S.clubsById[k]; }).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+    return cid ? { club: S.clubsById[cid], n: cnt[cid] } : null;
+  }
+  function memberNudgeHtml(matches) {
+    var home = S.player.homeClubIds || [], dis = S.player.memberNudgeOff || {}, cnt = {};
+    matches.forEach(function (m) { if (m.clubId && home.indexOf(m.clubId) === -1 && !dis[m.clubId]) cnt[m.clubId] = (cnt[m.clubId] || 0) + 1; });
+    var cid = Object.keys(cnt).filter(function (k) { return cnt[k] >= 3 && S.clubsById[k]; }).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+    if (!cid) return '';
+    var c = S.clubsById[cid];
+    return '<div class="card mn" data-mn="' + esc(cid) + '"><strong>' + ic('star') + ' Je speelde al ' + cnt[cid] + '× bij ' + esc(c.name) + '</strong>' +
+      '<p class="small muted" style="margin:0.3rem 0 0.6rem;">Maak het je thuisclub: dan spaar je punten, zie je de clubranglijst en evenementen. Echt lid worden bij de club kan altijd later — meedoen zonder lidmaatschap blijft gewoon mogelijk.</p>' +
+      '<div class="ps-actions" style="margin:0;"><button type="button" class="btn small" data-mn-act="home">Maak thuisclub</button>' +
+      (c.website ? '<a class="btn secondary small" href="' + esc(c.website) + '" target="_blank" rel="noopener">Lid worden ↗</a>' : '') +
+      '<button type="button" class="linkbtn" data-mn-act="off">Niet nu</button></div></div>';
+  }
+  function wireMemberNudge(root) {
+    var box = root.querySelector('.mn'); if (!box) return;
+    var cid = box.getAttribute('data-mn');
+    box.querySelector('[data-mn-act=home]').addEventListener('click', async function () {
+      try { await updatePlayer({ homeClubIds: (S.player.homeClubIds || []).concat([cid]) }); } catch (e) {}
+      box.innerHTML = '<p style="margin:0;"><strong>✓ ' + esc(S.clubsById[cid].name) + ' is nu je thuisclub.</strong> Je ziet hem bovenaan bij de tabbladen.</p>';
+    });
+    box.querySelector('[data-mn-act=off]').addEventListener('click', async function () {
+      var off = Object.assign({}, S.player.memberNudgeOff || {}); off[cid] = true;
+      box.remove(); try { await updatePlayer({ memberNudgeOff: off }); } catch (e) {}
+    });
+  }
+
+  // ---------- Home: alles voor de af-en-toe-speler bij elkaar ----------
+  async function fillHomeCasual(body) {
+    var box = body.querySelector('#homeCasual'); if (!box || !S.player) return;
+    var matches = await loadMyMatches();
+    if (matches.length >= 2) awardStarterBonus(matches);
+    box.innerHTML = '';
+    var mn = memberNudgeClub(matches);
+    // extra regels voor "Nu te doen": open plekken en lang-niet-gespeeld
+    var extra = [];
+    var open = (await loadOpenPlans()).filter(function (p) { return levelFits(p.openLevel, p.openBeginners); });
+    var soon = open.filter(function (p) { return planMatchStart(p).getTime() - Date.now() < 48 * 3600000; });
+    soon.slice(0, 1).forEach(function (p) {
+      extra.push({ icon: ic('users'), t: 'Plek vrij: ' + fmtPlanDay(p.chosen.date, true) + ' ' + p.chosen.time, sub: 'Op jouw niveau' + (p.chosen.clubId ? ' · ' + clubLabel(p.chosen.clubId) : '') + ' — tik en je doet mee', href: '#/meedoen' });
+    });
+    var last = matches.length ? new Date(matches[matches.length - 1].playedAt || matches[matches.length - 1].createdAt) : null;
+    if (mn) extra.push({ icon: ic('star'), t: 'Je speelde al ' + mn.n + '× bij ' + mn.club.name, sub: 'Maak het je thuisclub: punten, clubranglijst en evenementen', href: '#/clubs/' + mn.club.id, soft: true });
+    if (last && Date.now() - last.getTime() > 21 * 86400000) {
+      extra.push({ icon: ic('padel'), t: 'Lang niet gespeeld?', sub: open.length ? open.length + ' open plek(ken) op jouw niveau — speel gewoon mee' : 'Plan een potje — je maatjes tikken aan wanneer ze kunnen', href: open.length ? '#/meedoen' : '#/plan/nieuw' });
+    }
+    return extra;
+  }
+
+  // ---------- padel leren: uitleg per niveau ----------
+  var LEARN = [
+    { lv: 'Beginner', range: [8.5, 10], items: [
+      ['De regels in 1 minuut', 'Opslag onderhands, eerst stuiteren, daarna mag de bal via het glas. Punten tellen zoals bij tennis: 15 – 30 – 40 – game.', 'padel regels uitleg beginners'],
+      ['Punten tellen', '15, 30, 40, game. Bij 40-40 ("deuce") speel je om voordeel, of met het gouden punt: één beslissend punt.', 'padel punten tellen gouden punt'],
+      ['Goed opslaan', 'Achter de servicelijn, bal laten stuiteren, onder heuphoogte raken en schuin naar het vak overkant.', 'padel opslag beginners'],
+      ['De bal na het glas', 'Laat de bal van de achterwand terugkomen, draai mee en sla hem rustig terug — niet te vroeg slaan.', 'padel achterwand bal terugslaan beginners']
+    ] },
+    { lv: 'Gevorderde beginner', range: [6.5, 8], items: [
+      ['Samen naar het net', 'Na een goede lob of diepe bal ga je met z’n tweeën naar voren. Wie het net heeft, heeft het punt.', 'padel naar het net tactiek'],
+      ['De volley', 'Korte beweging, racket voor je, bal voor je lichaam raken. Niet zwaaien.', 'padel volley techniek'],
+      ['De lob', 'Hoog en diep over de netspelers heen: dé manier om zelf naar voren te komen.', 'padel lob techniek']
+    ] },
+    { lv: 'Gemiddeld', range: [4.5, 6], items: [
+      ['De bandeja', 'Verdedigende bovenhandse slag met slice: houdt de tegenstander achterin en jou aan het net.', 'padel bandeja techniek'],
+      ['Communicatie', 'Roep "mijn", "jij" en "los" — bij twijfel neemt de speler op de forehand-kant in het midden.', 'padel communicatie tactiek dubbel'],
+      ['Bajada', 'Een hoge bal van de achterwand aanvallend terugslaan.', 'padel bajada techniek']
+    ] },
+    { lv: 'Gevorderd', range: [1, 4], items: [
+      ['Vibora', 'Bandeja met meer zijspin en vaart, laag en naar het zijglas.', 'padel vibora techniek'],
+      ['Smash por tres', 'Een smash die de bal over het zijglas uit de baan laat stuiteren.', 'padel smash por tres'],
+      ['Tactiek: spelen op het midden', 'Twijfel zaaien tussen de twee tegenstanders levert veel fouten en korte ballen op.', 'padel tactiek midden spelen']
+    ] }
+  ];
+  // ======================================================================
+  // Padel leren: geanimeerde uitleg (getekende baan, spelers en bal) — gratis, zonder video's
+  // Baan van bovenaf: 200 x 100 (20 x 10 m), net op x = 100. Wij (groen) links, zij (oranje) rechts.
+  // ======================================================================
+  var CP = { a1: [28, 28], a2: [28, 72], b1: [172, 28], b2: [172, 72] };           // achterin
+  var CN = { a1: [78, 28], a2: [78, 72], b1: [122, 28], b2: [122, 72] };           // aan het net
+  function P(base, over) { return Object.assign({}, base, over || {}); }
+  var LEARN_ANIM = {
+    'De regels in 1 minuut': [
+      { c: 'Padel speel je altijd 2 tegen 2, op een baan met glazen wanden eromheen.', pl: CP, t: [{ x: 28, y: 14, s: 'Jullie' }, { x: 172, y: 14, s: 'Zij' }] },
+      { c: 'Je begint met een opslag: onderhands, schuin naar het vak aan de overkant.', pl: P(CP, { a1: [26, 72] }), ball: { d: 'M30 70 Q100 40 150 30', dur: 1.6 }, zone: [100, 0, 69.5, 50] },
+      { c: 'De bal moet eerst één keer stuiteren aan hun kant…', pl: CP, ball: { d: 'M60 50 L150 40', dur: 1.2 }, hit: [[150, 40]] },
+      { c: '…en daarna mag hij via het glas. Je mag de bal dus ook na de wand nog terugslaan.', pl: P(CP, { b1: [175, 32] }), ball: { d: 'M150 40 L197 30 L178 33', dur: 1.6 }, hit: [[197, 30]] },
+      { c: 'Raakt de bal het net of komt hij buiten de baan? Dan is het punt voor de ander.', pl: CP, ball: { d: 'M30 30 Q70 20 99 60', dur: 1.2 }, hit: [[99, 60]], t: [{ x: 108, y: 60, s: '✗ net', c: '#b23b3b' }] }
+    ],
+    'Punten tellen': [
+      { c: 'Je telt zoals bij tennis: eerst 15, dan 30, dan 40.', score: ['15 – 0', '30 – 0', '40 – 0'] },
+      { c: 'Win je het punt na 40? Dan heb je de game gewonnen.', score: ['40 – 15', 'Game!'] },
+      { c: 'Staat het 40 – 40, dan heet dat deuce. Je speelt om "voordeel", of met het gouden punt: één punt beslist.', score: ['40 – 40', 'Gouden punt'] },
+      { c: 'Zes games is een set. Wie twee sets wint, wint de partij.', score: ['6 – 4', '6 – 3', 'Gewonnen!'] }
+    ],
+    'Goed opslaan': [
+      { c: 'Ga achter de servicelijn staan, aan de rechterkant van je vak.', pl: P(CP, { a1: [24, 72] }), zone: [0, 50, 30.5, 50], t: [{ x: 24, y: 60, s: 'hier' }] },
+      { c: 'Laat de bal eerst stuiteren en raak hem onder je heup.', pl: P(CP, { a1: [24, 72] }), ball: { d: 'M30 72 L30 78 L30 72', dur: 1 }, t: [{ x: 40, y: 88, s: 'stuit · sla' }] },
+      { c: 'Sla schuin naar het servicevak aan de overkant, over het net.', pl: P(CP, { a1: [24, 72] }), ball: { d: 'M30 72 Q100 45 150 28', dur: 1.6 }, zone: [100, 0, 69.5, 50], hit: [[150, 28]] },
+      { c: 'Mis je? Je hebt twee pogingen, net als bij tennis.', pl: P(CP, { a1: [24, 72] }), t: [{ x: 100, y: 50, s: '2 pogingen', big: 1 }] }
+    ],
+    'De bal na het glas': [
+      { c: 'Een diepe bal komt jouw kant op en stuitert achter je.', pl: P(CP, { a1: [40, 30] }), ball: { d: 'M170 30 Q100 15 22 26', dur: 1.6 }, hit: [[22, 26]] },
+      { c: 'Laat hem gaan! Hij kaatst tegen de achterwand…', pl: P(CP, { a1: [40, 30, 30, 32] }), ball: { d: 'M22 26 L3 30 L24 33', dur: 1.4 }, hit: [[3, 30]] },
+      { c: '…draai mee met de bal en sla hem rustig terug als hij weer naar voren komt.', pl: P(CP, { a1: [30, 32] }), ball: { d: 'M26 33 Q100 18 170 60', dur: 1.6 } },
+      { c: 'Tip: niet te vroeg slaan. Wacht tot de bal van het glas terugkomt.', pl: P(CP, { a1: [30, 32] }), t: [{ x: 100, y: 50, s: 'rustig wachten', big: 1 }] }
+    ],
+    'Samen naar het net': [
+      { c: 'Speel een hoge lob of een diepe bal naar achteren bij de tegenstander.', pl: CP, ball: { d: 'M30 30 Q100 -10 168 60', dur: 1.8 } },
+      { c: 'Ga dan samen naar voren, naast elkaar, zo\'n 3 meter van het net.', pl: { a1: [28, 28, 76, 28], a2: [28, 72, 76, 72], b1: CP.b1, b2: CP.b2 }, ar: ['M34 28 L70 28', 'M34 72 L70 72'] },
+      { c: 'Wie het net heeft, heeft het voordeel: jij valt aan, zij moeten verdedigen.', pl: CN, ball: { d: 'M172 60 Q130 50 86 35', dur: 1.2 }, t: [{ x: 60, y: 50, s: 'aanval', c: '#0a6b66' }] }
+    ],
+    'De volley': [
+      { c: 'Aan het net raak je de bal vóórdat hij stuitert: dat is een volley.', pl: P(CP, { a1: [78, 30] }), ball: { d: 'M170 60 Q130 40 82 32', dur: 1.2 } },
+      { c: 'Korte beweging: houd je racket voor je en "duw" de bal terug.', pl: P(CP, { a1: [78, 30] }), ball: { d: 'M82 32 L165 75', dur: 1 }, t: [{ x: 70, y: 16, s: 'kort!' }] },
+      { c: 'Mik laag en naar de voeten van de tegenstander — dan wordt terugslaan lastig.', pl: P(CP, { a1: [78, 30] }), ball: { d: 'M82 32 L160 72', dur: 1 }, hit: [[160, 72]] }
+    ],
+    'De lob': [
+      { c: 'Staan de tegenstanders aan het net? Sla de bal dan hoog over ze heen.', pl: P(CP, { b1: CN.b1, b2: CN.b2 }), ball: { d: 'M30 30 Q100 -30 180 40', dur: 2 } },
+      { c: 'Ze moeten terug naar achteren rennen om hem te halen.', pl: { a1: CP.a1, a2: CP.a2, b1: [122, 28, 175, 36], b2: [122, 72, 172, 66] }, ar: ['M128 28 L168 34'] },
+      { c: 'Dat is jullie kans om zelf naar het net te gaan.', pl: { a1: [28, 28, 76, 28], a2: [28, 72, 76, 72], b1: [175, 36], b2: [172, 66] } }
+    ],
+    'De bandeja': [
+      { c: 'Je staat aan het net en de tegenstander lobt over je heen.', pl: P(CN, { b1: CP.b1, b2: CP.b2 }), ball: { d: 'M172 30 Q110 -10 60 30', dur: 1.8 } },
+      { c: 'Stap een paar passen terug en sla de bal bovenhands met een beetje slice.', pl: P(CN, { a1: [78, 28, 58, 30], b1: CP.b1, b2: CP.b2 }), ball: { d: 'M58 30 L180 70', dur: 1.2 } },
+      { c: 'De bal gaat diep en blijft laag — en jij blijft gewoon aan het net.', pl: P(CN, { a1: [58, 30, 78, 28], b1: CP.b1, b2: CP.b2 }), hit: [[180, 70]], t: [{ x: 60, y: 50, s: 'net houden' }] }
+    ],
+    'Communicatie': [
+      { c: 'Een bal precies door het midden: wie neemt hem?', pl: CN, ball: { d: 'M172 50 L84 50', dur: 1.2 }, t: [{ x: 66, y: 50, s: '??', big: 1 }] },
+      { c: 'Roep hardop "Mijn!" of "Jij!". Bij twijfel neemt de speler met de forehand in het midden.', pl: CN, ball: { d: 'M172 50 L84 50', dur: 1.2 }, t: [{ x: 78, y: 58, s: 'Mijn!', c: '#0a6b66' }] },
+      { c: 'Gaat de bal uit? Roep "Los!" — dan laat je partner hem gaan.', pl: CP, ball: { d: 'M170 40 Q110 10 -6 60', dur: 1.6 }, t: [{ x: 40, y: 88, s: 'Los!', c: '#0a6b66' }] }
+    ],
+    'Bajada': [
+      { c: 'Een hoge bal kaatst van de achterwand hoog terug naar voren.', pl: P(CP, { a1: [34, 30] }), ball: { d: 'M170 40 Q90 0 3 28 L30 30', dur: 1.8 }, hit: [[3, 28]] },
+      { c: 'In plaats van alleen terug te spelen, sla je hem aanvallend en hard naar beneden.', pl: P(CP, { a1: [34, 30] }), ball: { d: 'M30 30 L165 68', dur: 0.9 }, hit: [[165, 68]] }
+    ],
+    'Vibora': [
+      { c: 'Net als de bandeja, maar met meer zijspin en meer vaart.', pl: P(CN, { a1: [62, 30], b1: CP.b1, b2: CP.b2 }), ball: { d: 'M62 30 Q130 10 195 60', dur: 1 } },
+      { c: 'Mik laag en naar het zijglas: de bal stuitert raar terug en is moeilijk te halen.', pl: P(CN, { a1: [62, 30], b1: CP.b1, b2: CP.b2 }), ball: { d: 'M62 30 Q130 30 190 97 L176 85', dur: 1.3 }, hit: [[190, 97]] }
+    ],
+    'Smash por tres': [
+      { c: 'Een hoge, korte bal: tijd voor een harde smash.', pl: P(CN, { b1: CP.b1, b2: CP.b2 }), ball: { d: 'M172 50 Q120 -10 80 30', dur: 1.6 } },
+      { c: 'Sla hem zo hard en hoog dat hij na de stuit over de zijwand de baan uit vliegt.', pl: P(CN, { b1: CP.b1, b2: CP.b2 }), ball: { d: 'M80 30 L150 80 L170 110', dur: 1.1 }, hit: [[150, 80]], t: [{ x: 150, y: 94, s: 'uit de baan!' }] }
+    ],
+    'Spelen op het midden': [
+      { c: 'Mik tussen de twee tegenstanders in.', pl: P(CP, { b1: CN.b1, b2: CN.b2 }), ball: { d: 'M30 50 L150 50', dur: 1.2 } },
+      { c: 'Ze twijfelen wie hem neemt — en botsen of laten hem allebei liggen.', pl: { a1: CP.a1, a2: CP.a2, b1: [122, 28, 122, 42], b2: [122, 72, 122, 58] }, ball: { d: 'M60 50 L160 50', dur: 1.2 }, t: [{ x: 140, y: 18, s: '??', big: 1 }] }
+    ]
+  };
+  LEARN_ANIM['Tactiek: spelen op het midden'] = LEARN_ANIM['Spelen op het midden'];
+
+  function courtSvg(sc) {
+    var s = '<svg class="ca" viewBox="-8 -8 216 116" role="img" aria-label="' + esc(sc.c) + '">' +
+      '<defs><marker id="caArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a6b66"/></marker></defs>' +
+      '<rect x="-6" y="-6" width="212" height="112" rx="6" class="ca-glass"/>' +
+      '<rect x="0" y="0" width="200" height="100" class="ca-court"/>' +
+      '<path d="M30.5 0V100M169.5 0V100M30.5 50H169.5" class="ca-line"/>' +
+      '<line x1="100" y1="-4" x2="100" y2="104" class="ca-net"/>';
+    if (sc.score) {
+      return s + '<rect x="40" y="22" width="120" height="56" rx="10" class="ca-board"/>' +
+        sc.score.map(function (v, i) {
+          var b = (0.3 + i * 1.3).toFixed(1) + 's';
+          return '<text x="100" y="60" class="ca-score" opacity="0">' + esc(v) +
+            '<animate attributeName="opacity" values="0;1;1;' + (i === sc.score.length - 1 ? '1' : '0') + '" keyTimes="0;0.15;0.85;1" dur="1.3s" begin="' + b + '" fill="freeze"/></text>';
+        }).join('') + '</svg>';
+    }
+    if (sc.zone) s += '<rect x="' + sc.zone[0] + '" y="' + sc.zone[1] + '" width="' + sc.zone[2] + '" height="' + sc.zone[3] + '" class="ca-zone"/>';
+    (sc.ar || []).forEach(function (d) { s += '<path d="' + d + '" class="ca-arrow" marker-end="url(#caArr)"/>'; });
+    var pl = sc.pl || {};
+    ['a1', 'a2', 'b1', 'b2'].forEach(function (k) {
+      var p = pl[k]; if (!p) return;
+      var team = k.charAt(0) === 'a' ? 'ca-us' : 'ca-them';
+      var move = p.length === 4 ? '<animateMotion dur="1.2s" begin="0.3s" fill="freeze" path="M0 0L' + (p[2] - p[0]) + ' ' + (p[3] - p[1]) + '"/>' : '';
+      s += '<g class="ca-pl ' + team + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="6.5"/><circle class="ca-rk" cx="' + (p[0] + (team === 'ca-us' ? 6 : -6)) + '" cy="' + (p[1] - 5) + '" r="2.6"/>' +
+        (k === 'a1' ? '<text x="' + p[0] + '" y="' + (p[1] + 2.4) + '" class="ca-me">jij</text>' : '') + move + '</g>';
+    });
+    (sc.hit || []).forEach(function (h, i) {
+      s += '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="0" class="ca-hit"><animate attributeName="r" values="0;7;0" dur="0.8s" begin="' + ((sc.ball ? sc.ball.dur * 0.6 : 0.4) + 0.3 + i * 0.4).toFixed(2) + 's" fill="freeze"/></circle>';
+    });
+    if (sc.ball) {
+      s += '<path d="' + sc.ball.d + '" class="ca-trail"/>' +
+        '<circle r="3.2" class="ca-ball" cx="0" cy="0"><animateMotion dur="' + sc.ball.dur + 's" begin="0.3s" fill="freeze" path="' + sc.ball.d + '"/></circle>';
+    }
+    (sc.t || []).forEach(function (t) {
+      s += '<g class="ca-say" opacity="0"><text x="' + t.x + '" y="' + t.y + '" class="' + (t.big ? 'ca-big' : 'ca-txt') + '"' + (t.c ? ' style="fill:' + t.c + '"' : '') + '>' + esc(t.s) + '</text>' +
+        '<animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="0.6s" fill="freeze"/></g>';
+    });
+    return s + '</svg>';
+  }
+  // ---------- stem: de Nederlandse voorleesstem van het toestel zelf (gratis), de meest natuurlijke die er is ----------
+  var CA_VOICE = null;
+  function caCanSpeak() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
+  function caPickVoice() {
+    if (!caCanSpeak()) return null;
+    var vs = window.speechSynthesis.getVoices().filter(function (v) { return /^nl/i.test(v.lang); });
+    if (!vs.length) return null;
+    function score(v) {
+      var n = (v.name || '').toLowerCase(), s = 0;
+      if (/premium|enhanced|verbeterd|natural|neural|siri/.test(n)) s += 50;
+      if (/google/.test(n)) s += 30;
+      if (/xander|claire|ellen|fenna|colette|maartje|lotte/.test(n)) s += 10;
+      if (/nl[-_]nl/i.test(v.lang)) s += 8;
+      if (v.localService) s += 2;
+      return s;
+    }
+    vs.sort(function (x, y) { return score(y) - score(x); });
+    return vs[0];
+  }
+  if (caCanSpeak()) {
+    CA_VOICE = caPickVoice();
+    try { window.speechSynthesis.onvoiceschanged = function () { CA_VOICE = caPickVoice(); }; } catch (e) {}
+    window.addEventListener('hashchange', function () { try { window.speechSynthesis.cancel(); } catch (e) {} });
+  }
+  function caVoiceOn() { try { return localStorage.getItem('smash_learn_voice') !== '0'; } catch (e) { return true; } }
+  function caSpeakText(t) {
+    return t.replace(/(\d+) – (\d+)/g, function (m, a, b) { return a === b ? a + ' gelijk' : a + ' ' + b; }).replace(/…/g, ', ').replace(/"/g, '').replace(/—/g, ', ');
+  }
+  function caSpeak(text, done) {
+    if (!caCanSpeak() || !caVoiceOn()) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(caSpeakText(text));
+      u.lang = (CA_VOICE && CA_VOICE.lang) || 'nl-NL';
+      if (CA_VOICE) u.voice = CA_VOICE;
+      u.rate = 0.97; u.pitch = 1;
+      var fired = false;
+      u.onend = u.onerror = function () { if (!fired) { fired = true; done(); } };
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function caStop() { try { if (caCanSpeak()) window.speechSynthesis.cancel(); } catch (e) {} }
+
+  function mountLearnAnim(box, title) {
+    var scenes = LEARN_ANIM[title]; if (!scenes) return false;
+    var i = 0, playing = true, timer = null, safety = null, token = 0;
+    var canVoice = caCanSpeak();
+    box.innerHTML = '<div class="ca-stage"></div><p class="ca-cap" aria-live="polite"></p>' +
+      '<div class="ca-ctrl"><button type="button" class="ca-btn" data-ca="prev" aria-label="Vorige">‹</button>' +
+      '<button type="button" class="ca-btn ca-play" data-ca="play" aria-label="Pauze">❚❚</button>' +
+      '<button type="button" class="ca-btn" data-ca="next" aria-label="Volgende">›</button>' +
+      (canVoice ? '<button type="button" class="ca-btn ca-voice" data-ca="voice" aria-pressed="' + caVoiceOn() + '" aria-label="Stem aan of uit">' + (caVoiceOn() ? '🔊' : '🔇') + '</button>' : '') +
+      '<span class="ca-dots">' + scenes.map(function (s, k) { return '<span' + (k ? '' : ' class="on"') + '></span>'; }).join('') + '</span></div>';
+    var stage = box.querySelector('.ca-stage'), cap = box.querySelector('.ca-cap'), playBtn = box.querySelector('.ca-play'), dots = box.querySelectorAll('.ca-dots span');
+    function sceneTime(sc) { return Math.max(3600, 1500 + sc.c.length * 45); }
+    function alive() { return document.body.contains(box) && !box.hidden; }
+    function advance() {
+      if (!alive()) { caStop(); return; }
+      if (i < scenes.length - 1) show(i + 1);
+      else { playing = false; playBtn.textContent = '↻'; playBtn.setAttribute('aria-label', 'Opnieuw'); }
+    }
+    function show(k) {
+      i = Math.max(0, Math.min(scenes.length - 1, k));
+      stage.innerHTML = courtSvg(scenes[i]);
+      cap.textContent = scenes[i].c;
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      clearTimeout(timer); clearTimeout(safety);
+      var my = ++token;
+      var spoke = caSpeak(scenes[i].c, function () {
+        if (my !== token || !playing) return;
+        clearTimeout(safety);
+        timer = setTimeout(function () { if (my === token) advance(); }, 800);
+      });
+      if (!playing) return;
+      if (spoke) safety = setTimeout(function () { if (my === token) advance(); }, sceneTime(scenes[i]) * 2.6);
+      else timer = setTimeout(function () { if (my === token) advance(); }, sceneTime(scenes[i]));
+    }
+    box.querySelector('[data-ca=prev]').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('[data-ca=next]').addEventListener('click', function () { show(i + 1); });
+    playBtn.addEventListener('click', function () {
+      if (!playing && i === scenes.length - 1 && playBtn.textContent === '↻') { playing = true; playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Pauze'); show(0); return; }
+      playing = !playing;
+      playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing ? 'Pauze' : 'Afspelen');
+      if (playing) show(i); else { token++; clearTimeout(timer); clearTimeout(safety); caStop(); }
+    });
+    var vb = box.querySelector('[data-ca=voice]');
+    if (vb) vb.addEventListener('click', function () {
+      var on = !caVoiceOn();
+      try { localStorage.setItem('smash_learn_voice', on ? '1' : '0'); } catch (e) {}
+      vb.textContent = on ? '🔊' : '🔇'; vb.setAttribute('aria-pressed', String(on));
+      if (!on) caStop();
+      if (playing) show(i);
+    });
+    show(0);
+    return true;
+  }
+
+  async function viewLeren() {
+    var my = S.player && S.player.level != null ? Number(S.player.level) : 10;
+    var body = el('<div class="stack"></div>');
+    body.innerHTML = pageHeadHtml('<span class="eyebrow">Beter worden</span><h1>Padel leren</h1><p class="muted small" style="margin:0.3rem 0 0;">Korte uitleg per niveau, met getekende filmpjes. Jouw niveau staat bovenaan.</p>') +
+      LEARN.slice().sort(function (a, b) {
+        var am = my >= a.range[0] && my <= a.range[1] ? 0 : 1, bm = my >= b.range[0] && my <= b.range[1] ? 0 : 1; return am - bm;
+      }).map(function (sec) {
+        var mine = my >= sec.range[0] && my <= sec.range[1];
+        return '<details class="acc card-acc"' + (mine ? ' open' : '') + '><summary>' + esc(sec.lv) + (mine ? ' <span class="om-tag ok">Jouw niveau</span>' : '') + '<span class="acc-meta">' + sec.items.length + ' tips</span></summary><div class="acc-body">' +
+          sec.items.map(function (it) {
+            return '<div class="lr"><strong>' + esc(it[0]) + '</strong><p class="small" style="margin:0.2rem 0 0.4rem;">' + esc(it[1]) + '</p>' +
+              (LEARN_ANIM[it[0]] ? '<button type="button" class="btn secondary small" data-learn="' + esc(it[0]) + '">▶ Bekijk de uitleg <span class="muted" style="font-weight:600;">· ' + LEARN_ANIM[it[0]].length + ' stappen</span></button><div class="ca-box" hidden></div>' : '') + '</div>';
+          }).join('') + '</div></details>';
+      }).join('') +
+      '<div class="card"><strong>Liever les van een trainer?</strong><p class="small muted" style="margin:0.3rem 0 0.6rem;">Clinics en beginnerslessen van je club vind je bij Evenementen — met een label als ze bij jouw niveau passen.</p>' +
+      '<a class="btn small" href="' + ((S.player && (S.player.homeClubIds || []).length) ? clubGoalHref('evenementen') : '#/clubkaart') + '">Naar evenementen</a></div>';
+    renderShell(null, body, 'spelen');
+    body.querySelectorAll('[data-learn]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        caStop();
+        body.querySelectorAll('.ca-box').forEach(function (x) { if (x !== b.nextElementSibling) { x.hidden = true; x.innerHTML = ''; } });
+        body.querySelectorAll('[data-learn]').forEach(function (x) { x.hidden = false; });
+        var box = b.nextElementSibling; box.hidden = false; b.hidden = true;
+        mountLearnAnim(box, b.getAttribute('data-learn'));
+      });
+    });
   }
 
   // ---------- Home: de 4 genummerde stappen als swipe-pagina's ----------
   var STEP_PAGE_INFO = {
+    'Speel mee': { head: 'Speel mee in een open potje', text: 'Ken je nog niemand of heb je zin om te spelen? Sluit aan bij een potje waar nog een plek vrij is — op jouw niveau.',
+         bullets: ['Eén tik: "Ik doe mee"', 'Alleen potjes op jouw niveau', 'Seintje als er binnenkort iets vrij is'], btn: 'Open plekken bekijken',
+         mock: '<div class="sp-m-pill">1 plek vrij</div><div class="sp-m-row"><span>Morgen · 19:00</span><b>Ik doe mee</b></div>' },
     1: { head: 'Plan een potje met je vrienden', text: 'Stuur één uitnodiging. Iedereen tikt aan welke dagen en tijden hij kan — Smash kiest het beste moment en de beste club.',
          bullets: ['Dagen en tijden aantikken, geen getyp', 'Delen via WhatsApp of in de app', 'Moment vastzetten met één tik'], btn: 'Potje plannen',
          mock: '<div class="sp-m-row"><span>Za · 10:00</span><b>✓✓✓✓</b></div><div class="sp-m-row"><span>Zo · 14:00</span><b>✓✓</b></div><div class="sp-m-row dim"><span>Di · 20:00</span><b>✓</b></div>' },
@@ -7730,8 +8458,8 @@
     3: { head: 'Vul de uitslag in', text: 'Na het spelen staat alles al klaar: club, datum en spelers. Tik alleen de teams en de score aan.',
          bullets: ['Score per set aantikken', 'Telt mee voor de ranglijst', 'Komt automatisch in de feed'], btn: 'Partij loggen',
          mock: '<div class="sp-m-score"><span>Jij &amp; Tim</span><b>6 · 6</b></div><div class="sp-m-score dim"><span>Sam &amp; Joep</span><b>4 · 3</b></div>' },
-    'Tegenstander zoeken': { head: 'Zoek een tegenstander', text: 'Nog niemand om mee te spelen? Vind spelers op jouw niveau bij jou in de buurt en zet je samen beschikbaar.',
-         bullets: ['Filter op niveau en club', 'Zie wie wanneer kan', 'Stuur meteen een uitnodiging'], btn: 'Tegenstander zoeken',
+    'Tegenstander zoeken': { head: 'Zoek een tegenstander', text: 'Nog niemand om mee te spelen? Vind spelers op jouw niveau bij jou in de buurt en nodig ze uit.',
+         bullets: ['Filter op niveau en club', 'Spelers bij jou in de buurt', 'Stuur meteen een uitnodiging'], btn: 'Tegenstander zoeken',
          mock: '<div class="sp-m-row"><span>' + ic('user') + ' Sam · niveau 3.5</span><b>Vrij za</b></div><div class="sp-m-row"><span>' + ic('user') + ' Joep · niveau 3.0</span><b>Vrij zo</b></div>' },
     'Ranglijst': { head: 'Bekijk de ranglijst', text: 'Zie waar je staat, landelijk en bij je eigen club. Elke bevestigde partij telt mee.',
          bullets: ['Landelijk en per club', 'Zie je stijging na elke partij', 'Vergelijk je met anderen'], btn: 'Naar de ranglijst',
@@ -7743,6 +8471,74 @@
          bullets: ['Eén tik: klopt of klopt niet', 'Melding als er iets te bevestigen is', 'Daarna stijg je op de ranglijst ' + ic('trophy')], btn: 'Te bevestigen',
          mock: '<div class="sp-m-pill">' + ic('check') + ' Bevestigd</div><div class="sp-m-row"><span>Ranglijst</span><b>▲ 3 plekken</b></div>' }
   };
+  // ---------- Home: grote stappen-widget die vanzelf doorschuift (en ook te swipen is) ----------
+  function stepHeroHtml(stepTiles) {
+    if (!stepTiles.length) return '';
+    var n = stepTiles.length;
+    return '<div class="hero" id="hero" aria-roledescription="carrousel" aria-label="Spelen in ' + n + ' stappen">' +
+      '<div class="hero-track">' + stepTiles.map(function (t, i) {
+        var I = STEP_PAGE_INFO[t.step] || { head: t.title, text: t.sub, btn: t.title, mock: '' };
+        var done = !!((S.player && S.player.heroDone) || {})[t.step];
+        return '<section class="hero-page' + (done ? ' done' : '') + '" data-href="' + esc(t.href) + '" data-step="' + t.step + '" role="link" tabindex="0" aria-label="Stap ' + t.step + ': ' + esc(I.head) + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
+          '<div class="hero-top"><span class="hero-num">Stap ' + t.step + ' van ' + n + '</span>' + (t.count ? '<span class="hero-count">' + t.count + ' nieuw</span>' : '') + '<span class="hero-donetag">' + ic('check') + ' Gedaan</span></div>' +
+          '<h2 class="hero-head">' + esc(I.head) + '</h2>' +
+          '<p class="hero-text">' + esc(I.text) + '</p>' +
+          '<div class="hero-mock">' + I.mock + '</div>' +
+          '<button type="button" class="hero-go" data-hdone="' + t.step + '" aria-pressed="' + done + '" aria-label="Stap ' + t.step + ' afvinken">' + ic('check') + '</button>' +
+          '<span class="hero-icon" aria-hidden="true">' + t.icon + '</span></section>';
+      }).join('') + '</div>' +
+      '<div class="hero-dots">' + stepTiles.map(function (t, i) { return '<button type="button" data-hd="' + i + '" aria-label="Stap ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') + '</div></div>';
+  }
+  function wireStepHero(body) {
+    var hero = body.querySelector('#hero'); if (!hero) return;
+    var track = hero.querySelector('.hero-track'), pages = hero.querySelectorAll('.hero-page'), dots = hero.querySelectorAll('.hero-dots button');
+    var i = 0, n = pages.length, timer = null, pausedUntil = 0;
+    function go(k, user) {
+      i = (k + n) % n;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      pages.forEach(function (p, j) { if (j === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true'); });
+      if (user) pausedUntil = Date.now() + 12000;
+    }
+    for (var f = 0; f < n; f++) { if (!pages[f].classList.contains('done')) { if (f) { track.style.transition = 'none'; go(f); track.offsetWidth; track.style.transition = ''; } break; } }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Geen automatisch doorschuiven: de widget wisselt alleen als je zelf swipet of op een bolletje tikt.
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.getAttribute('data-hd')), true); }); });
+    // tik op de widget = naar die stap; tik op het rondje = afvinken
+    var moved = false;
+    pages.forEach(function (p) {
+      p.addEventListener('click', function (e) {
+        if (moved || e.target.closest('.hero-go')) return;
+        location.hash = p.getAttribute('data-href');
+      });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') location.hash = p.getAttribute('data-href'); });
+    });
+    hero.querySelectorAll('[data-hdone]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var st = b.getAttribute('data-hdone'), hd = Object.assign({}, S.player.heroDone || {});
+        var on = !hd[st]; if (on) hd[st] = true; else delete hd[st];
+        b.setAttribute('aria-pressed', String(on));
+        b.closest('.hero-page').classList.toggle('done', on);
+        pausedUntil = Date.now() + 2500;
+        updatePlayer({ heroDone: hd }).catch(function () {});
+      });
+    });
+    // swipen met de vinger
+    var x0 = null, y0 = null, dx = 0;
+    hero.addEventListener('touchstart', function (e) { moved = false; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; track.style.transition = 'none'; pausedUntil = Date.now() + 12000; }, { passive: true });
+    hero.addEventListener('touchmove', function (e) {
+      if (x0 == null) return;
+      dx = e.touches[0].clientX - x0;
+      if (Math.abs(dx) < Math.abs(e.touches[0].clientY - y0)) return;
+      track.style.transform = 'translateX(calc(' + (-100 * i) + '% + ' + dx + 'px))';
+    }, { passive: true });
+    hero.addEventListener('touchend', function () {
+      track.style.transition = '';
+      if (Math.abs(dx) > 40) { moved = true; setTimeout(function () { moved = false; }, 350); go(i + (dx < 0 ? 1 : -1), true); } else go(i, true);
+      x0 = null;
+    });
+  }
   function stepPagesHtml(stepTiles, kind) {
     if (!stepTiles.length) return '';
     var nSteps = stepTiles.filter(function (t) { return t.step; }).length;
@@ -8298,6 +9094,8 @@
     if (path === '/zoeken') return 'zoeken';
     if (path === '/partij/nieuw') return 'partij';
     if (path === '/te-bevestigen') return 'bevestigen';
+    if (path === '/meedoen') return 'meedoen';
+    if (path === '/leren') return 'leren';
     if (path === '/ranglijst') return 'ranglijst';
     if (path.indexOf('/vriendengroep/') === 0) return 'vriendengroep';
     if (path === '/spelen') return 'spelen';
@@ -9078,11 +9876,11 @@
     if (path === '/plan/nieuw') return viewPlanNew(params);
     if (path.indexOf('/club/') === 0) {
       var rest = path.slice(6);
-      if (rest.slice(-5) === '/feed') return viewClubFeed(rest.slice(0, -5));
+      if (rest.slice(-5) === '/feed') { location.replace('#/feed?club=' + encodeURIComponent(rest.slice(0, -5))); return; }
       if (rest.slice(-10) === '/ranglijst') return viewRanglijstClub(rest.slice(0, -10));
       if (rest.slice(-7) === '/spelen') return viewSpelenClub(rest.slice(0, -7));
       if (rest.slice(-7) === '/boeken') return viewBooking(rest.slice(0, -7));
-      return viewClubFeed(rest);
+      return viewSpelenClub(rest);
     }
     if (path === '/clubs') return viewClubsList();
     if (path === '/clubkaart') return viewClubsKaart();
@@ -9090,6 +9888,8 @@
     if (path === '/zoeken') return viewSearch(params);
     if (path === '/partij/nieuw') return viewMatchNew(params.get('club'), params.get('plan'));
     if (path === '/te-bevestigen') return viewPending();
+    if (path === '/meedoen') return viewSpeelMee(params);
+    if (path === '/leren') return viewLeren();
     if (path === '/profiel') return viewProfile();
     if (path === '/shop') return viewShop();
     if (path === '/chat') return viewChatList();
