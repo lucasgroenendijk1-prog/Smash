@@ -6624,7 +6624,7 @@
   // meeste mensen past. Werkt de link niet direct, dan kan de 6-tekens-code ook in de app
   // worden ingevuld (op het inlogscherm of op de Spelen-pagina).
 
-  var ARTIFACT_URL = 'https://claude.ai/artifact/1XAZYkcX4MqQ3TrUks8qwm';
+  var ARTIFACT_URL = (window.SMASH_STANDALONE ? (location.origin + '/') : 'https://claude.ai/artifact/1XAZYkcX4MqQ3TrUks8qwm');
   var DAY_SHORT = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
   var DAY_LONG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];

@@ -52,5 +52,12 @@ once("\n  boot();\n})();", """
   });
 })();""")
 
+# 6. Uitnodigingslinks naar deze website laten wijzen, niet naar de Claude-versie
+#    (die heeft een eigen database, dus daar bestaat de planning niet)
+s, n = re.subn(r"var ARTIFACT_URL = '[^']*';",
+               "var ARTIFACT_URL = (window.SMASH_STANDALONE ? (location.origin + '/') : 'https://claude.ai/artifact/1XAZYkcX4MqQ3TrUks8qwm');",
+               s, count=1)
+if n != 1: sys.exit('FOUT: ARTIFACT_URL niet gevonden')
+
 open(dst, 'w', encoding='utf-8').write(s)
 print('OK', len(s))

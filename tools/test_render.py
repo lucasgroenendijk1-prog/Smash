@@ -77,6 +77,30 @@ async def main():
             check('peiling versturen', 'Peiling verstuurd' in await page.inner_text('#app'))
         except Exception as e:
             check('peiling versturen', False, str(e).splitlines()[0])
+        # 5. uitnodiging: link moet naar deze site wijzen + gast vult code in
+        link = ''
+        hrefs = await page.evaluate("[...document.querySelectorAll('a.whatsapp, a[href*=wa]')].map(a => decodeURIComponent(a.getAttribute('href') || ''))")
+        import re as _re2
+        for h in hrefs:
+            m2 = _re2.search(r'https?://[^\s]+/#/plan/[A-Z0-9]{6}', h)
+            if m2: link = m2.group(0); break
+        if not link: link = 'geen link gevonden in ' + str(len(hrefs)) + ' WhatsApp-knop(pen)'
+        check('uitnodigingslink wijst naar deze site', link.startswith('https://smash.test/#/plan/'), link)
+        t = await page.inner_text('#app')
+        import re as _re
+        m = _re.search(r'code ([A-Z0-9]{6})', t)
+        code = m.group(1) if m else None
+        check('code van peiling gevonden', bool(code), code or '')
+        if code:
+            await page.evaluate("localStorage.removeItem('padel_session_email')")
+            await page.goto('https://smash.test/#/'); await page.reload(); await page.wait_for_timeout(2000)
+            form = await page.query_selector('form.plan-codeform')
+            check('gast ziet code-invulveld', bool(form))
+            if form:
+                await page.fill('form.plan-codeform input', code.lower()[:3] + ' ' + code.lower()[3:])
+                await page.click('form.plan-codeform button'); await page.wait_for_timeout(2500)
+                t = await page.inner_text('#app')
+                check('gast opent peiling met code', 'niet gevonden' not in t and 'Padellen' in t, t.replace('\n',' | ')[:120])
         db = json.loads(await page.evaluate("localStorage.getItem('MOCKDB')"))
         print('database:', dict(Counter(v['coll'] for v in db.values())))
         check('geen JavaScript-fouten', not errs, '; '.join(errs[:3]))
