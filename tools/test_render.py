@@ -47,7 +47,12 @@ async def main():
         await page.fill('#auth_email','test@smash.nl'); await page.fill('#auth_password','geheim1234')
         await page.click('form button[type=submit]'); await page.wait_for_timeout(2500)
         await page.fill('#name','Test Speler'); await page.fill('#username','testspeler')
-        await page.check('#clubChecks input[type=checkbox] >> nth=0')
+        if await page.query_selector('#clubChecks input[type=checkbox]'):
+            await page.check('#clubChecks input[type=checkbox] >> nth=0')
+        elif await page.query_selector('#obClubSearch'):
+            await page.fill('#obClubSearch', 'Alkmaar'); await page.wait_for_timeout(600)
+            res = await page.query_selector('#obClubRes button, #obClubRes [role=option], #obClubRes li, #obClubRes a')
+            if res: await res.click(); await page.wait_for_timeout(400)
         for sel,val in [('#age','30'),('#city','Alkmaar')]:
             if await page.query_selector(sel): await page.fill(sel,val)
         for sel in ['#level','#gender']:

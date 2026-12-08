@@ -1151,6 +1151,26 @@
   .ca-dots { display: flex; gap: 0.3rem; margin-left: auto; }
   .ca-dots span { width: 7px; height: 7px; border-radius: 99px; background: var(--line); }
   .ca-dots span.on { width: 18px; background: var(--court); }
+  .chatavatar.av-img, .chatthread-avatar.av-img, .pp-av.av-img { padding: 0; overflow: hidden; background: var(--court-soft); }
+  .av-img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+  .av-edit { position: relative; flex: none; border: none; background: none; padding: 0; cursor: pointer; border-radius: 50%; }
+  .av-cam { position: absolute; right: -2px; bottom: -2px; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--court); color: #fff; border: 2px solid var(--card); }
+  .av-cam .ic { width: 13px; height: 13px; }
+  .ob-av { display: flex; align-items: center; gap: 0.9rem; margin: 0.6rem 0 0.4rem; }
+  .ob-club-res { margin-top: 0.4rem; }
+  .ob-club-res:empty { display: none; }
+  .ob-add { font-size: 0.8rem; font-weight: 800; color: var(--court-strong); white-space: nowrap; }
+  .post-author { display: flex; align-items: center; gap: 0.55rem; }
+  .cp-sticky { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 0.2rem 0 0.4rem; }
+  .cp-sticky input { font-size: 1rem; border-color: var(--court); }
+  .ml-photo { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  .ml-photo img { width: 100%; max-height: 16rem; object-fit: cover; border-radius: 12px; }
+  .ml-photo-btn { cursor: pointer; }
+  .req-club { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .req-club:last-child { border-bottom: none; }
+  .req-club-main { flex: 1; min-width: 10rem; display: flex; flex-direction: column; }
+  .req-club-acts { display: flex; align-items: center; gap: 0.7rem; }
+  .req-club-acts .btn { margin: 0; }
   .sp-hint { font-size: 0.72rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 700; float: right; }
   .sp-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     margin: 0.9rem -16px 0; padding: 2px 16px 6px; scroll-padding-left: 16px; scrollbar-width: none; }
@@ -2189,6 +2209,42 @@
     });
   }
 
+  // Profielfoto: vierkant bijgesneden, 256 px, klein genoeg voor het spelersdocument.
+  function fileToAvatarDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !file.size) { resolve(null); return; }
+      if (file.type.indexOf('image/') !== 0) { reject(new Error('Kies een foto (afbeelding).')); return; }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('Kon de foto niet lezen.')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('Kon de foto niet laden.')); };
+        img.onload = function () {
+          var side = Math.min(img.width, img.height), size = 256;
+          var canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
+          canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+          var q = 0.8, url = canvas.toDataURL('image/jpeg', q);
+          while (url.length > 60000 && q > 0.35) { q -= 0.1; url = canvas.toDataURL('image/jpeg', q); }
+          resolve(url);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function avatarHtml(pid, sizeRem, cls, fallbackName) {
+    var p = pid ? (pid === S.playerId && S.player ? S.player : S.playersById[pid]) : null;
+    var name = (p && p.name) || fallbackName || '?';
+    var st = sizeRem ? ' style="width:' + sizeRem + 'rem;height:' + sizeRem + 'rem;font-size:' + (sizeRem * 0.36).toFixed(2) + 'rem;"' : '';
+    var c = cls || 'chatavatar';
+    if (p && p.avatarDataUrl) return '<span class="' + c + ' av-img"' + st + '><img src="' + p.avatarDataUrl + '" alt=""></span>';
+    return '<span class="' + c + '"' + st + '>' + esc(initialsOf(name)) + '</span>';
+  }
+
+  function alertBanner(root, msg) {
+    var b = el('<p class="banner error" style="margin:0;"></p>'); b.textContent = msg; root.insertBefore(b, root.firstChild);
+    setTimeout(function () { b.remove(); }, 5000);
+  }
   async function createPost(data) {
     await S.db.collection('posts').add(Object.assign({ authorId: S.playerId, createdAt: new Date().toISOString() }, data));
   }
@@ -2349,14 +2405,14 @@
     var isMatch = p.type === 'matchResult';
     return '<div class="card">' +
       '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; flex-wrap:wrap;">' +
-      '<div><strong>' + esc(author ? author.name : 'Onbekende speler') + '</strong> <span class="muted small">@' + esc(author ? author.username : '?') + '</span>' +
+      '<div class="post-author">' + avatarHtml(p.authorId, 2.1, null, author ? author.name : '?') + '<div><strong>' + esc(author ? author.name : 'Onbekende speler') + '</strong> <span class="muted small">@' + esc(author ? author.username : '?') + '</span>' +
       (isMatch ? ' <span class="badge">Uitslag</span>' : (club ? ' <span class="badge">' + esc(club.name) + '</span>' : '')) +
-      (!isMatch && club && p.rating ? ' <span class="stars" title="Beoordeling voor ' + esc(club.name) + '">' + starsHtml(p.rating) + '</span>' : '') + '</div>' +
+      (!isMatch && club && p.rating ? ' <span class="stars" title="Beoordeling voor ' + esc(club.name) + '">' + starsHtml(p.rating) + '</span>' : '') + '</div></div>' +
       '<span class="muted small">' + timeAgo(p.createdAt) + '</span></div>' +
       (isMatch ? matchScoreCardHtml(p) : '') +
       (!isMatch && p.caption ? '<p style="margin-top:0.6rem;">' + esc(p.caption) + '</p>' : '') +
       (p.planCode ? '<div class="ppi" data-plancode="' + esc(p.planCode) + '"><a class="btn small plan-invite-btn" href="#/plan/' + esc(p.planCode) + '" style="margin-top:0.4rem;">' + ic('calendar') + ' Doe mee — vul in wanneer je kunt</a></div>' : '') +
-      (!isMatch && p.imageDataUrl ? '<img src="' + p.imageDataUrl + '" style="max-width:100%; border-radius:10px; margin-top:0.6rem; display:block;" alt="">' : '') +
+      (p.imageDataUrl ? '<img src="' + p.imageDataUrl + '" style="max-width:100%; border-radius:10px; margin-top:0.6rem; display:block;" alt="">' : '') +
       (!isMatch && p.videoUrl ? '<p class="small" style="margin-top:0.6rem;">' + ic('video') + ' <a href="' + esc(p.videoUrl) + '" target="_blank" rel="noopener">Video bekijken</a> <span class="muted">(testversie — externe link, nog geen video-upload)</span></p>' : '') +
       reactionsHtml(p) +
       (S.player && !isMe && !isMatch ? '<button class="btn secondary small followBtn" data-author="' + esc(p.authorId) + '" style="margin-top:0.8rem;">' + (following ? 'Ontvolgen' : 'Volgen') + '</button>' : '') +
@@ -2916,7 +2972,7 @@
   function clubPickListHtml(opts) {
     opts = opts || {};
     var home = S.player ? (S.player.homeClubIds || []).map(function (id) { return S.clubsById[id]; }).filter(Boolean) : [];
-    return '<div class="search-bar"><input type="search" class="cp-filter" placeholder="Filter op naam of plaats (optioneel)" aria-label="Filter clubs"></div>' +
+    return '<div class="search-bar cp-sticky"><input type="search" class="cp-filter" placeholder="Zoek je club op naam of plaats" aria-label="Zoek een club"></div>' +
       (home.length ? '<p class="pick-head">Jouw clubs</p><div class="pick-box">' + home.map(function (c) { return clubPickRowHtml(c, opts); }).join('') + '</div>' : '') +
       '<p class="pick-head">Alle clubs (A–Z)</p><div class="pick-box">' + sortedClubs().map(function (c) { return clubPickRowHtml(c, opts); }).join('') + '</div>' +
       '<p class="empty cp-empty" hidden>Geen club gevonden.</p>';
@@ -2973,7 +3029,7 @@
 
   function playerRowHtml(p, sub, mark) {
     return '<button type="button" class="pick-row" data-pick-player="' + esc(p.id) + '" data-search="' + esc(((p.name || '') + ' ' + (p.username || '') + ' ' + (p.city || '')).toLowerCase()) + '">' +
-      '<span class="chatavatar" style="width:2.3rem;height:2.3rem;font-size:0.8rem;">' + esc(initialsOf(p.name)) + '</span>' +
+      avatarHtml(p.id, 2.3) +
       '<span class="pick-row-main"><strong>' + esc(p.name) + '</strong><span class="muted small">' + esc(sub) + '</span></span>' +
       (p.level != null ? '<span class="pick-level tnum">' + fmtLevel(p.level) + '</span>' : '') +
       '<span class="muted">' + (mark || '›') + '</span></button>';
@@ -5065,6 +5121,10 @@
           ? '<button type="button" class="chip add" data-act="addset" style="margin-top:0.8rem;">+ Set ' + (st.sets.length + 1) + ' toevoegen <span class="muted">(max. ' + ML_MAX_SETS + ')</span></button>'
           : '<p class="muted small" style="margin-top:0.8rem;">Maximaal ' + ML_MAX_SETS + ' sets.</p>') +
         '<p class="muted small" style="margin:0.8rem 0 0;">Steeds dezelfde teams? Dan telt het als één partij. Wisselende partners? Dan krijgt iedereen per gewonnen set een persoonlijke overwinning op de ranglijst.</p>' +
+        '<div class="ml-photo">' + (st.photo
+          ? '<img src="' + st.photo + '" alt="Foto van jullie potje"><button type="button" class="btn secondary small" data-act="photo-del">Foto weghalen</button>'
+          : '<label class="btn secondary small ml-photo-btn">' + ic('camera') + ' Foto van jullie potje toevoegen <span class="muted">(optioneel)</span><input type="file" accept="image/*" id="mlPhotoIn" hidden></label>') +
+          (st.photoErr ? '<p class="small" style="color:var(--danger);margin:0.3rem 0 0;">' + esc(st.photoErr) + '</p>' : '') + '</div>' +
         navHtml('Uitslag doorgeven', 'submit');
     }
 
@@ -5075,6 +5135,7 @@
           ? '<p class="muted" style="margin:0.4rem 0 0;">Nog even wachten op de bevestiging van ' + esc(d.waiting.map(nameOf).join(', ')) + '. Daarna telt hij mee voor de ranglijst.</p>'
           : '<p class="muted" style="margin:0.4rem 0 0;">Telt meteen mee voor de ranglijst en staat in de feed.</p>') +
         '<div style="margin-top:0.8rem;">' + matchSetsHtml(d.match) + '</div>' +
+        (d.match.photoDataUrl ? '<img src="' + d.match.photoDataUrl + '" alt="" style="width:100%;border-radius:12px;margin-top:0.7rem;display:block;">' : '') +
         '<div class="card-soft">' + levelFeedbackHtml(d.matchId) + '</div>' +
         (mateMatchHtml(d.match.participants.map(function (p) { return p.playerId; })) ? '<div class="card-soft">' + mateMatchHtml(d.match.participants.map(function (p) { return p.playerId; })) + '</div>' : '') +
         '<div class="nx" style="margin-top:0.9rem;"><p class="nx-title">' + ic('arrow') + ' Volgende stap</p>' +
@@ -5132,7 +5193,8 @@
         winnerSide: winnerSide, rotating: rotating, sets: sets, guestNames: guestNames,
         submittedBy: S.playerId, status: allConfirmed ? 'confirmed' : 'pending', participants: participants,
         playedAt: fromPlan && planMatchStart(fromPlan) ? planMatchStart(fromPlan).toISOString() : new Date().toISOString(), period: PERIOD_NOW, createdAt: new Date().toISOString(),
-        planCode: fromPlan ? fromPlan.code : null
+        planCode: fromPlan ? fromPlan.code : null,
+        photoDataUrl: st.photo || null
       };
       var btn = card.querySelector('[data-act=submit]'); if (btn) btn.disabled = true;
       try {
@@ -5144,7 +5206,7 @@
         var registered = played.filter(function (id) { return !isGuestId(id); });
         if (registered.length > 2) await ensureGroupChatForMatch(matchRef.id, st.clubId, registered);
         if (allConfirmed) {
-          await createPost({ type: 'matchResult', clubId: st.clubId, participants: participants, score: doc.score, winnerSide: winnerSide, sets: sets, rotating: rotating, guestNames: guestNames });
+          await createPost({ type: 'matchResult', clubId: st.clubId, participants: participants, score: doc.score, winnerSide: winnerSide, sets: sets, rotating: rotating, guestNames: guestNames, imageDataUrl: st.photo || null });
           await refreshMyGroupChats(true);
         }
         st.done = { matchId: matchRef.id, match: doc, waiting: participants.filter(function (p) { return !p.confirmed; }).map(function (p) { return p.playerId; }) };
@@ -5156,8 +5218,15 @@
       }
     }
 
+    card.addEventListener('change', async function (ev) {
+      if (ev.target.id !== 'mlPhotoIn') return;
+      st.photoErr = '';
+      try { st.photo = await fileToCompressedDataUrl(ev.target.files[0]); } catch (e) { st.photoErr = e.message; }
+      render();
+    });
     card.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
+      if (b.getAttribute('data-act') === 'photo-del') { st.photo = null; render(); return; }
       var act = b.getAttribute('data-act');
       var id = b.getAttribute('data-id');
       var si = Number(b.getAttribute('data-set'));
@@ -5265,7 +5334,7 @@
             await createPost({
               authorId: m.submittedBy, type: 'matchResult', clubId: m.clubId,
               participants: m.participants, score: m.score, winnerSide: m.winnerSide,
-              sets: m.sets || null, rotating: !!m.rotating, guestNames: m.guestNames || {}
+              sets: m.sets || null, rotating: !!m.rotating, guestNames: m.guestNames || {}, imageDataUrl: m.photoDataUrl || null
             });
             await refreshMyGroupChats(true);
           }
@@ -5285,7 +5354,8 @@
     var body = el('<div class="stack"></div>');
     body.innerHTML =
       '<div class="card profile-head">' +
-        '<span class="chatavatar" style="width:3.4rem; height:3.4rem; font-size:1.2rem;">' + esc(initialsOf(S.player.name)) + '</span>' +
+        '<button type="button" class="av-edit" id="avEditBtn" aria-label="Profielfoto ' + (S.player.avatarDataUrl ? 'wijzigen' : 'toevoegen') + '">' + avatarHtml(S.playerId, 3.6) +
+          '<span class="av-cam">' + ic('camera') + '</span></button><input type="file" id="avInput" accept="image/*" hidden>' +
         '<div style="flex:1; min-width:0;"><h1 style="font-size:1.5rem;">' + esc(S.player.name) + '</h1>' +
           '<div class="muted small">@' + esc(S.player.username) + (S.player.city ? ' · ' + esc(S.player.city) : '') + '</div></div>' +
         '<span class="player-card-level tnum" style="margin:0;" title="Niveau">' + fmtLevel(S.player.level) + '</span>' +
@@ -5313,6 +5383,24 @@
         settingsRow('logout', ic('logout'), 'Uitloggen', '', true) +
       '</div></div>';
     renderShell(null, body, 'profiel');
+    (function () {
+      var avBtn = body.querySelector('#avEditBtn'), avIn = body.querySelector('#avInput');
+      if (!avBtn || !avIn) return;
+      avBtn.addEventListener('click', function () {
+        if (!S.player.avatarDataUrl) { avIn.click(); return; }
+        openMenu('Profielfoto', [
+          { icon: ic('camera'), label: 'Nieuwe foto kiezen', onClick: function () { closeSheet(true); avIn.click(); } },
+          { icon: ic('trash'), label: 'Foto verwijderen', danger: true, onClick: async function () { closeSheet(true); try { await updatePlayer({ avatarDataUrl: null }); } catch (e) {} viewProfile(); } }
+        ]);
+      });
+      avIn.addEventListener('change', async function () {
+        try {
+          var url = await fileToAvatarDataUrl(avIn.files[0]);
+          if (url) { await updatePlayer({ avatarDataUrl: url }); if (S.playersById[S.playerId]) S.playersById[S.playerId].avatarDataUrl = url; }
+          viewProfile();
+        } catch (e) { alertBanner(body, (e && e.message) || 'Uploaden lukte niet.'); }
+      });
+    })();
     loadMyMatches().then(function (ms) { var b = body.querySelector('#profStarter'); if (b) b.innerHTML = starterCardHtml(ms.length); }).catch(function () {});
 
     function settingsRow(act, icon, label, sub, danger) {
@@ -5755,7 +5843,7 @@
       previewData[pid] = { name: name, initials: initialsOf(name) };
       return { at: m.createdAt || '', html: '<div class="chatrow-wrap" data-pid="' + esc(pid) + '" data-search="' + esc((name + ' ' + username).toLowerCase()) + '">' +
         '<div class="chatrow' + (unread ? ' unread' : '') + '" tabindex="0" role="button" aria-label="Open gesprek met ' + esc(name) + '">' +
-        '<span class="chatavatar">' + esc(initialsOf(name)) + '</span>' +
+        avatarHtml(pid, null, null, name) +
         '<span class="chatrow-main">' +
         '<span class="chatrow-top"><span class="chatrow-name">' + esc(name) + '</span><span class="chatrow-time">' + timeAgo(m.createdAt) + '</span></span>' +
         '<span class="chatrow-preview"><span>' + preview + '</span>' + (unread ? '<span class="chatrow-dot"></span>' : '') + '</span>' +
@@ -5952,7 +6040,7 @@
     body.innerHTML =
       '<div class="chatthread-head">' +
       '<a href="#/chat" class="chatthread-back" aria-label="Terug naar berichten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>' +
-      '<span class="chatthread-avatar">' + esc(initialsOf(other.name)) + '</span>' +
+      avatarHtml(otherId, null, 'chatthread-avatar', other.name) +
       '<span><span class="chatthread-name">' + esc(other.name) + '</span><span class="chatthread-sub">@' + esc(other.username) + '</span></span>' +
       '</div>' +
       '<div class="chatthread-messages">' + bubbles + '</div>' +
@@ -6271,11 +6359,20 @@
       '<p class="muted">Voor we beginnen, een paar korte vragen zodat we de app op jou kunnen afstemmen.</p>' +
       '<div id="obError"></div>' +
       '<form id="obForm">' +
+      '<div class="ob-av"><button type="button" class="av-edit" id="obAvBtn" aria-label="Profielfoto toevoegen"><span class="chatavatar" id="obAvPrev" style="width:4rem;height:4rem;font-size:1.3rem;">' + ic('camera') + '</span>' +
+        '<span class="av-cam">' + ic('plus') + '</span></button><input type="file" id="obAvInput" accept="image/*" hidden>' +
+        '<span><strong>Profielfoto</strong><br><span class="muted small">Optioneel — zo herkennen medespelers je.</span></span></div>' +
       '<label for="name">Wat is je naam?</label><input type="text" id="name" name="name" required autofocus>' +
       '<label for="username">Wat wordt je gebruikersnaam?</label><input type="text" id="username" name="username" pattern="[a-zA-Z0-9_.]+" required>' +
+      '<label for="city">Waar kom je vandaan?</label><input type="text" id="city" name="city" placeholder="Bijv. Utrecht" required>' +
       '<label>Bij welke padelclub(s) padel je het meest? <span class="muted" style="font-weight:400;">(optioneel — kan later)</span></label>' +
-      '<p class="hint" style="margin:0 0 0.3rem;">Kies er één of meerdere — hiermee stemmen we je voorkeursbanen en clubinformatie af. Je kunt dit ook later nog toevoegen via "+ club".</p>' +
-      '<div class="check-grid" id="clubChecks"></div>' +
+      '<p class="hint" style="margin:0 0 0.3rem;">Typ de naam van je club of je woonplaats en tik hem aan. Meerdere mag.</p>' +
+      '<div id="obClubSel" class="chip-row" style="margin:0 0 0.4rem;"></div>' +
+      '<div class="search-bar"><input type="search" id="obClubSearch" placeholder="Zoek je club, bijv. \'Padel\' of \'Rotterdam\'" autocomplete="off" aria-label="Zoek je club"></div>' +
+      '<div class="pick-box ob-club-res" id="obClubRes"></div>' +
+      '<div id="obClubHidden"></div>' +
+      '<button type="button" class="linkbtn" id="obMissingBtn" style="margin-top:0.4rem;">Staat je club er niet bij?</button>' +
+      '<div id="obMissing" hidden><input type="text" name="missingClub" placeholder="Naam en plaats van je club" style="margin-top:0.4rem;"><p class="hint">We voegen hem zo snel mogelijk toe. Je kunt de app intussen gewoon gebruiken.</p></div>' +
       '<label for="level">Wat is je geschatte ranking?</label>' +
       '<p class="hint" style="margin:0 0 0.3rem;">10 = net begonnen / nog nooit gespeeld, 1 = hoogste niveau (prof, doet mee aan toernooien). Vul dit zo eerlijk mogelijk in.</p>' +
       '<select id="level" name="level" required><option value="">Kies je niveau…</option>' +
@@ -6284,7 +6381,6 @@
         return '<option value="' + l + '">' + label + '</option>';
       }).join('') + '</select>' +
       '<button type="button" class="linkbtn" id="obLcBtn" style="margin-top:0.4rem;">Weet je het niet? Doe de niveau-check (5 tikvragen)</button><div id="obLc" class="lc-box" hidden></div>' +
-      '<label for="city">Waar kom je vandaan?</label><input type="text" id="city" name="city" placeholder="Bijv. Utrecht" required>' +
       '<label for="age">Wat is je leeftijd?</label>' +
       '<p class="hint" style="margin:0 0 0.3rem;">Smash is voor spelers vanaf ' + MIN_AGE + ' jaar.</p>' +
       '<input type="number" id="age" name="age" min="' + MIN_AGE + '" max="100" placeholder="Bijv. 34" required>' +
@@ -6302,9 +6398,45 @@
       var lb = document.getElementById('obLc'); lb.hidden = false; this.hidden = true;
       mountLevelCheck(lb, function (lvl) { document.getElementById('level').value = fmtLevel(lvl); lb.innerHTML = '<p class="small" style="margin:0;"><strong>✓ Niveau ' + fmtLevel(lvl) + ' ingevuld.</strong> Je kunt het hierboven nog aanpassen.</p>'; });
     });
-    var checkWrap = document.getElementById('clubChecks');
-    sortedClubs().forEach(function (c) {
-      checkWrap.appendChild(el('<label><input type="checkbox" name="club" value="' + c.id + '"> ' + esc(c.name) + ' (' + esc(c.city) + ')</label>'));
+    // thuisclub: zoeken i.p.v. door een lange lijst scrollen
+    var obSel = [], obAvatar = null;
+    var obSearch = document.getElementById('obClubSearch'), obRes = document.getElementById('obClubRes');
+    function obNorm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function obDraw() {
+      var q = obNorm(obSearch.value.trim()), city = obNorm((document.getElementById('city').value || '').trim());
+      var all = sortedClubs().filter(function (c) { return obSel.indexOf(c.id) === -1; });
+      var list;
+      if (q) list = all.filter(function (c) { return obNorm(c.name + ' ' + c.city).indexOf(q) !== -1; });
+      else if (city) list = all.filter(function (c) { return obNorm(c.city).indexOf(city) !== -1; });
+      else list = [];
+      var shown = list.slice(0, 8);
+      obRes.hidden = !q && !shown.length;
+      obRes.innerHTML = shown.length ? (!q && city ? '<p class="pick-head" style="margin:0.5rem 0 0.2rem;">Clubs in ' + esc(document.getElementById('city').value) + '</p>' : '') +
+        shown.map(function (c) {
+          return '<button type="button" class="club-row" data-ob-club="' + esc(c.id) + '"><span class="club-row-dot" style="background:' + clubAccent(c.id).bg + ';"></span>' +
+            '<span class="club-row-main"><strong>' + esc(c.name) + '</strong><span class="muted small">' + esc(c.city) + '</span></span><span class="ob-add">+ kies</span></button>';
+        }).join('') + (list.length > 8 ? '<p class="small muted" style="margin:0.4rem 0;">Nog ' + (list.length - 8) + ' meer — typ verder om te zoeken.</p>' : '')
+        : (q ? '<p class="small muted" style="margin:0.5rem 0;">Geen club gevonden voor "' + esc(obSearch.value) + '". Probeer de plaatsnaam, of tik hieronder op "Staat je club er niet bij?".</p>' : '');
+      document.getElementById('obClubSel').innerHTML = obSel.map(function (id) {
+        var c = S.clubsById[id]; return '<button type="button" class="chip on" data-ob-unsel="' + esc(id) + '">' + esc(c ? c.name : id) + ' ✕</button>';
+      }).join('');
+      document.getElementById('obClubHidden').innerHTML = obSel.map(function (id) { return '<input type="hidden" name="club" value="' + esc(id) + '">'; }).join('');
+    }
+    obSearch.addEventListener('input', obDraw);
+    document.getElementById('city').addEventListener('input', function () { if (!obSearch.value.trim()) obDraw(); });
+    wrap.addEventListener('click', function (ev) {
+      var a = ev.target.closest('[data-ob-club]'); if (a) { obSel.push(a.getAttribute('data-ob-club')); obSearch.value = ''; obDraw(); return; }
+      var u = ev.target.closest('[data-ob-unsel]'); if (u) { obSel = obSel.filter(function (x) { return x !== u.getAttribute('data-ob-unsel'); }); obDraw(); }
+    });
+    document.getElementById('obMissingBtn').addEventListener('click', function () { this.hidden = true; document.getElementById('obMissing').hidden = false; });
+    obDraw();
+    var obAvIn = document.getElementById('obAvInput');
+    document.getElementById('obAvBtn').addEventListener('click', function () { obAvIn.click(); });
+    obAvIn.addEventListener('change', async function () {
+      try {
+        obAvatar = await fileToAvatarDataUrl(obAvIn.files[0]);
+        if (obAvatar) document.getElementById('obAvPrev').outerHTML = '<span class="chatavatar av-img" id="obAvPrev" style="width:4rem;height:4rem;"><img src="' + obAvatar + '" alt=""></span>';
+      } catch (e) { document.getElementById('obError').innerHTML = '<p class="banner error">' + esc(e.message) + '</p>'; }
     });
 
     document.getElementById('obForm').addEventListener('submit', async function (ev) {
@@ -6323,6 +6455,7 @@
         name: f.get('name'), username: username, level: Number(f.get('level')), city: f.get('city'),
         age: f.get('age') ? Number(f.get('age')) : null, gender: f.get('gender') || null,
         homeClubIds: clubIds, rankingOptOut: false, discoverable: true, onboardingComplete: true, preferredTimes: {},
+        avatarDataUrl: obAvatar || null, missingClubName: (f.get('missingClub') || '').trim() || null,
         analyticsConsent: f.get('analytics') === 'on', analyticsConsentAt: new Date().toISOString(),
         onboardedAt: new Date().toISOString()
       });
@@ -7223,7 +7356,7 @@
           '<span class="pp-n tnum">' + n + '</span></span>' +
           '<span class="pp-bar"><span style="width:' + Math.round(n / max * 100) + '%"></span></span>' +
           (n ? '<span class="pp-who">' + r.ok.slice(0, 6).map(function (x) {
-            return '<span class="pp-av" title="' + esc(x.name) + '">' + esc(initialsOf(x.name || '?')) + '</span>';
+            return avatarHtml(x.id, null, 'pp-av', x.name || '?').replace('<span class="pp-av', '<span title="' + esc(x.name) + '" class="pp-av');
           }).join('') + (n > 6 ? '<span class="pp-more">+' + (n - 6) + '</span>' : '') + '</span>' : '') +
         '</span></button>';
     }).join('') + (rows.length > limit ? '<a class="pp-moreopts" href="#/plan/' + esc(plan.code) + '">+' + (rows.length - limit) + ' andere opties →</a>' : '');
@@ -9668,6 +9801,27 @@
     }).join('') : '<p class="empty">Nog geen clubactiviteit van spelers met toestemming.</p>') + '</div>' +
       '<p class="muted small" style="margin:0;">Een club krijgt pas een rapport vanaf ' + CLUB_REPORT_MIN + ' spelers, zodat niemand herkenbaar is. Tik een club aan.</p>';
 
+    // --- Gevraagde clubs (spelers die hun club niet konden vinden bij het aanmelden) ---
+    var reqMap = {};
+    Object.keys(S.playersById).forEach(function (pid) {
+      var p = S.playersById[pid];
+      if (!p || !p.missingClubName || p.missingClubHandled) return;
+      var key = p.missingClubName.trim().toLowerCase().replace(/\s+/g, ' ');
+      var r = reqMap[key] = reqMap[key] || { name: p.missingClubName.trim(), ids: [], at: '' };
+      r.ids.push(pid); if ((p.onboardedAt || '') > r.at) r.at = p.onboardedAt || '';
+    });
+    var reqs = Object.keys(reqMap).map(function (k) { return reqMap[k]; }).sort(function (a, b) { return b.ids.length - a.ids.length || (b.at || '').localeCompare(a.at || ''); });
+    var reqCard = '<div class="card"><h2>Gevraagde clubs' + countBadge(reqs.length) + '</h2>' +
+      '<p class="muted small" style="margin:0.2rem 0 0.6rem;">Clubs die spelers bij het aanmelden niet konden vinden. Voeg ze toe, dan staan ze meteen als thuisclub bij die spelers.</p>' +
+      (reqs.length ? reqs.map(function (r, i) {
+        return '<div class="req-club"><div class="req-club-main"><strong>' + esc(r.name) + '</strong>' +
+          '<span class="muted small">' + r.ids.length + ' speler' + (r.ids.length === 1 ? '' : 's') + ': ' + esc(r.ids.map(function (id) { return nameOf(id); }).join(', ')) +
+          (r.at ? ' · ' + esc(timeAgo(r.at)) : '') + '</span></div>' +
+          '<div class="req-club-acts"><button type="button" class="btn small" data-req-add="' + i + '">Toevoegen</button>' +
+          '<button type="button" class="linkbtn" data-req-done="' + i + '">Afgehandeld</button></div></div>';
+      }).join('') : '<p class="empty" style="padding:0;">Geen openstaande verzoeken. Alle spelers vonden hun club.</p>') + '</div>';
+    clubsTab = reqCard + clubsTab;
+
     // --- Spelers ---
     var spelersTab =
       '<div class="dash-tools"><div class="search-bar" style="flex:1; min-width:10rem;"><input type="search" id="dashSearch" placeholder="Zoek op naam, plaats of club"></div>' +
@@ -9708,11 +9862,51 @@
         '<p class="muted small" style="margin:0.2rem 0 0;">' + B.consenting.length + ' van ' + B.allOnboarded.length + ' spelers gaven toestemming · bijgewerkt ' + new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }) + '</p>') +
       tabsetHtml('eigenaar', [
         { key: 'overzicht', label: 'Overzicht', html: '<div class="stack">' + overzicht + '</div>' },
-        { key: 'clubs', label: 'Clubs', html: '<div class="stack">' + clubsTab + '</div>' },
+        { key: 'clubs', label: 'Clubs' + countBadge(reqs.length), html: '<div class="stack">' + clubsTab + '</div>' },
         { key: 'spelers', label: 'Spelers' + countBadge(L.length), html: '<div class="stack">' + spelersTab + '</div>' },
         { key: 'functies', label: 'Functies', html: functiesTab },
         { key: 'instellingen', label: ic('gear'), html: '<div class="stack">' + instTab + '</div>' }
       ], 'overzicht');
+
+    // gevraagde clubs afhandelen
+    async function markReq(r, extra) {
+      for (var k = 0; k < r.ids.length; k++) {
+        var pid = r.ids[k], p = S.playersById[pid] || {};
+        var upd = Object.assign({ missingClubHandled: true }, extra && extra.clubId ? { homeClubIds: (p.homeClubIds || []).filter(function (x) { return x !== extra.clubId; }).concat([extra.clubId]) } : {});
+        try { await S.db.doc('players/' + pid).update(upd); Object.assign(p, upd); } catch (e) {}
+      }
+    }
+    body.querySelectorAll('[data-req-done]').forEach(function (b) {
+      b.addEventListener('click', async function () { b.disabled = true; await markReq(reqs[Number(b.getAttribute('data-req-done'))]); viewOwner(); });
+    });
+    body.querySelectorAll('[data-req-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = reqs[Number(b.getAttribute('data-req-add'))];
+        var parts = r.name.split(/,| in | - /i);
+        var sb = openSheet('Club toevoegen',
+          '<p class="muted small" style="margin-top:0;">Gevraagd als: <strong>' + esc(r.name) + '</strong></p>' +
+          '<form id="reqClubForm"><label for="rc_name">Naam van de club</label><input type="text" id="rc_name" required value="' + esc(parts[0].trim()) + '">' +
+          '<label for="rc_city">Plaats</label><input type="text" id="rc_city" required value="' + esc((parts[1] || '').trim()) + '">' +
+          '<label for="rc_web">Website <span class="muted" style="font-weight:400;">(optioneel)</span></label><input type="text" id="rc_web" placeholder="https://…">' +
+          '<label for="rc_courts">Aantal banen</label><input type="number" id="rc_courts" min="1" max="30" value="4">' +
+          '<p class="hint">De club komt in de clubslijst en wordt de thuisclub van ' + r.ids.length + ' speler' + (r.ids.length === 1 ? '' : 's') + '.</p>' +
+          '<button class="btn" type="submit" style="width:100%;justify-content:center;">Club toevoegen</button></form>');
+        sb.querySelector('#reqClubForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true;
+          var web = sb.querySelector('#rc_web').value.trim();
+          if (web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+          var data = { name: sb.querySelector('#rc_name').value.trim(), city: sb.querySelector('#rc_city').value.trim(), real: true,
+            courts: Number(sb.querySelector('#rc_courts').value) || 4, website: web || null, addedFromRequest: true, createdAt: new Date().toISOString() };
+          try {
+            var ref = await S.db.collection('clubs').add(data);
+            var c = Object.assign({ id: ref.id }, data); S.clubsById[ref.id] = c; S.clubsList.push(c);
+            await markReq(r, { clubId: ref.id });
+            closeSheet(true); viewOwner();
+          } catch (e) { btn.disabled = false; }
+        });
+      });
+    });
 
     // spelerslijst: zoeken + sorteren
     function sorted() {
