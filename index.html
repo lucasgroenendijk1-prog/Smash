@@ -1171,6 +1171,9 @@
   .req-club-main { flex: 1; min-width: 10rem; display: flex; flex-direction: column; }
   .req-club-acts { display: flex; align-items: center; gap: 0.7rem; }
   .req-club-acts .btn { margin: 0; }
+  .form-dot.d { background: #c9a227; }
+  .draw-tag { display: inline-block; font-family: 'Karla', sans-serif; font-size: 0.72rem; font-weight: 800; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--ink); border-radius: 999px; padding: 0.1rem 0.5rem; vertical-align: middle; }
+  .ml-outcome { margin-top: 0.9rem; padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--court-soft); display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
   .sp-hint { font-size: 0.72rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 700; float: right; }
   .sp-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     margin: 0.9rem -16px 0; padding: 2px 16px 6px; scroll-padding-left: 16px; scrollbar-width: none; }
@@ -1694,6 +1697,21 @@
   //    gewonnen set telt als persoonlijke overwinning voor de spelers die hem wonnen;
   //  - nieuwe partijen met steeds dezelfde teams: de hele partij is één eenheid (zoals vroeger);
   //  - oude partijen (zonder sets-lijst): één eenheid op basis van participants/winnerSide.
+  // Wie wint een partij met vaste teams? Eerst de meeste sets; bij evenveel sets (bijv. geen tijd
+  // voor een beslissende set) de meeste games; is dat ook gelijk, dan is het gelijkspel (null).
+  function decideBySets(sets) {
+    var sa = 0, sb = 0, ga = 0, gb = 0;
+    (sets || []).forEach(function (s) {
+      var a = Number(s.scoreA), b = Number(s.scoreB);
+      if (isNaN(a) || isNaN(b)) return;
+      ga += a; gb += b;
+      if (a > b) sa++; else if (b > a) sb++;
+    });
+    if (sa !== sb) return { side: sa > sb ? 'A' : 'B', by: 'sets', sa: sa, sb: sb, ga: ga, gb: gb };
+    if (ga !== gb) return { side: ga > gb ? 'A' : 'B', by: 'games', sa: sa, sb: sb, ga: ga, gb: gb };
+    return { side: null, by: 'draw', sa: sa, sb: sb, ga: ga, gb: gb };
+  }
+
   function matchUnits(m) {
     var sets = (m.sets || []).filter(function (s) {
       return s && s.a && s.b && s.a.length && s.b.length && Number(s.scoreA) !== Number(s.scoreB);
@@ -1701,11 +1719,14 @@
     if (sets.length && m.rotating) {
       return sets.map(function (s) { return { a: s.a, b: s.b, aWon: Number(s.scoreA) > Number(s.scoreB) }; });
     }
-    if (sets.length) {
-      var aSets = sets.filter(function (s) { return Number(s.scoreA) > Number(s.scoreB); }).length;
-      if (aSets * 2 === sets.length) return [];
-      return [{ a: sets[0].a, b: sets[0].b, aWon: aSets * 2 > sets.length }];
+    if ((m.sets || []).length && !m.rotating) {
+      var all = (m.sets || []).filter(function (s) { return s && s.a && s.b && s.a.length && s.b.length; });
+      if (all.length) {
+        var d = decideBySets(all);
+        return [{ a: all[0].a, b: all[0].b, aWon: d.side === 'A', draw: !d.side }];
+      }
     }
+    if (sets.length) return [];
     var ps = m.participants || [];
     return [{
       a: ps.filter(function (p) { return p.side === 'A'; }).map(function (p) { return p.playerId; }),
@@ -1719,12 +1740,12 @@
     var res = {};
     function add(id, won) {
       if (!id || isGuestId(id)) return;
-      var r = res[id] = res[id] || { wins: 0, losses: 0 };
-      if (won) r.wins++; else r.losses++;
+      var r = res[id] = res[id] || { wins: 0, losses: 0, draws: 0 };
+      if (won === null) r.draws++; else if (won) r.wins++; else r.losses++;
     }
     matchUnits(m).forEach(function (u) {
-      u.a.forEach(function (id) { add(id, u.aWon); });
-      u.b.forEach(function (id) { add(id, !u.aWon); });
+      u.a.forEach(function (id) { add(id, u.draw ? null : u.aWon); });
+      u.b.forEach(function (id) { add(id, u.draw ? null : !u.aWon); });
     });
     return res;
   }
@@ -1740,13 +1761,14 @@
         var h = history[pid] = history[pid] || [];
         for (var i = 0; i < o.wins; i++) h.push({ playedAt: at, won: true });
         for (var j = 0; j < o.losses; j++) h.push({ playedAt: at, won: false });
+        for (var q = 0; q < (o.draws || 0); q++) h.push({ playedAt: at, won: null });
       });
     });
     var rows = Object.keys(wins).map(function (pid) { return { playerId: pid, wins: wins[pid] }; });
     rows = rows.filter(function (r) { var p = S.playersById[r.playerId]; return p && !p.rankingOptOut; });
     rows.forEach(function (r) {
       var hist = (history[r.playerId] || []).slice().sort(function (a, b) { return (b.playedAt || '').localeCompare(a.playedAt || ''); }).slice(0, 5);
-      r.form = hist.map(function (h) { return h.won ? 'W' : 'L'; });
+      r.form = hist.map(function (h) { return h.won === null ? 'G' : h.won ? 'W' : 'L'; });
     });
     rows.sort(function (a, b) { return b.wins - a.wins || nameOf(a.playerId).localeCompare(nameOf(b.playerId)); });
     return rows;
@@ -1808,6 +1830,7 @@
         var inA = u.a.indexOf(S.playerId) !== -1, inB = u.b.indexOf(S.playerId) !== -1;
         if (!inA && !inB) return;
         played++;
+        if (u.draw) return;
         var won = inA ? u.aWon : !u.aWon;
         if (won) { wins++; curStreak++; longestStreak = Math.max(longestStreak, curStreak); } else { losses++; curStreak = 0; }
         if (won) {
@@ -2373,12 +2396,12 @@
   // Uitslag per set (met wie je speelde en tegen wie) — gebruikt bij wisselende partners.
   function matchSetsHtml(m) {
     return '<div class="set-lines">' + (m.sets || []).map(function (s, i) {
-      var aWon = Number(s.scoreA) > Number(s.scoreB);
+      var aWon = Number(s.scoreA) > Number(s.scoreB), bWon = Number(s.scoreB) > Number(s.scoreA);
       return '<div class="set-line"><span class="set-no">Set ' + (i + 1) + '</span>' +
         '<span class="set-team' + (aWon ? ' w' : '') + '">' + esc(teamNames(m, s.a)) + '</span>' +
         '<span class="set-score tnum">' + esc(s.scoreA) + '–' + esc(s.scoreB) + '</span>' +
-        '<span class="set-team right' + (aWon ? '' : ' w') + '">' + esc(teamNames(m, s.b)) + '</span></div>';
-    }).join('') + '</div>';
+        '<span class="set-team right' + (bWon ? ' w' : '') + '">' + esc(teamNames(m, s.b)) + '</span></div>';
+    }).join('') + (m.draw ? '<p class="small" style="margin:0.4rem 0 0;font-weight:700;">Gelijkspel — evenveel sets en games.</p>' : m.decidedBy === 'games' ? '<p class="small muted" style="margin:0.4rem 0 0;">Evenveel sets — gewonnen op het aantal games (' + esc(m.gamesA) + '–' + esc(m.gamesB) + ').</p>' : '') + '</div>';
   }
 
   function matchScoreCardHtml(p) {
@@ -2392,7 +2415,7 @@
     return '<div class="scorecard">' +
       (club ? '<div class="scorecard-club">' + esc(club.name) + '</div>' : '') +
       '<div class="scorecard-row ' + (p.winnerSide === 'A' ? 'win' : '') + '">' + esc(names(sideA)) + '</div>' +
-      '<div class="scorecard-score tnum">' + esc(p.score) + '</div>' +
+      '<div class="scorecard-score tnum">' + esc(p.score) + (p.draw ? ' <span class="draw-tag">Gelijkspel</span>' : p.decidedBy === 'games' ? ' <span class="draw-tag">op games ' + esc(p.gamesA) + '–' + esc(p.gamesB) + '</span>' : '') + '</div>' +
       '<div class="scorecard-row ' + (p.winnerSide === 'B' ? 'win' : '') + '">' + esc(names(sideB)) + '</div>' +
       '</div>';
   }
@@ -3282,7 +3305,7 @@
   function formHtml(form) {
     if (!form || !form.length) return '';
     return '<span class="form-dots" title="Laatste resultaten, meest recent eerst">' +
-      form.map(function (r) { return '<span class="form-dot ' + (r === 'W' ? 'w' : 'l') + '">' + r + '</span>'; }).join('') + '</span>';
+      form.map(function (r) { return '<span class="form-dot ' + (r === 'W' ? 'w' : r === 'G' ? 'd' : 'l') + '">' + r + '</span>'; }).join('') + '</span>';
   }
 
   function podiumHtml(rows) {
@@ -5041,7 +5064,6 @@
       if (a.length > 2 || b.length > 2) return 'Een team bestaat uit 1 of 2 spelers.';
       if (a.length !== b.length) return 'Beide teams moeten evenveel spelers hebben (1 tegen 1 of 2 tegen 2).';
       if (s.scoreA == null || s.scoreB == null) return 'Tik de score van beide teams aan.';
-      if (s.scoreA === s.scoreB) return 'Een set kan niet gelijk eindigen.';
       return '';
     }
 
@@ -5095,6 +5117,25 @@
       return '<div class="score-row ' + (side === 'A' ? 't1' : 't2') + '"><span class="score-row-label">' + esc(label) + '</span><div class="score-pills">' + pills + '</div></div>';
     }
 
+    function liveOutcomeHtml() {
+      if (!st.sets.length || st.sets.some(function (s) { return s.scoreA == null || s.scoreB == null || setError(s); })) return '';
+      function sig(ids) { return ids.slice().sort().join(','); }
+      var a0 = sig(teamIds(st.sets[0], 1)), b0 = sig(teamIds(st.sets[0], 2));
+      var sets = [];
+      for (var k = 0; k < st.sets.length; k++) {
+        var s = st.sets[k], a = sig(teamIds(s, 1)), b = sig(teamIds(s, 2));
+        if (a === a0 && b === b0) sets.push({ scoreA: s.scoreA, scoreB: s.scoreB });
+        else if (a === b0 && b === a0) sets.push({ scoreA: s.scoreB, scoreB: s.scoreA });
+        else return '';
+      }
+      var d = decideBySets(sets);
+      var txt = d.by === 'sets' ? 'Team ' + (d.side === 'A' ? 1 : 2) + ' wint (' + d.sa + '–' + d.sb + ' in sets).'
+        : d.by === 'games' ? 'Evenveel sets (' + d.sa + '–' + d.sb + '): Team ' + (d.side === 'A' ? 1 : 2) + ' wint op games (' + d.ga + '–' + d.gb + ').'
+        : 'Gelijkspel: evenveel sets en evenveel games (' + d.ga + '–' + d.gb + ').';
+      return '<div class="ml-outcome"><strong>Uitslag:</strong> ' + esc(txt) +
+        (d.by !== 'sets' ? '<span class="small muted">Geen tijd voor een beslissende set? Geen probleem — zo telt hij gewoon mee.</span>' : '') + '</div>';
+    }
+
     function renderSetsStep() {
       ensureSets();
       var rest = needsRest();
@@ -5120,6 +5161,7 @@
         (st.sets.length < ML_MAX_SETS
           ? '<button type="button" class="chip add" data-act="addset" style="margin-top:0.8rem;">+ Set ' + (st.sets.length + 1) + ' toevoegen <span class="muted">(max. ' + ML_MAX_SETS + ')</span></button>'
           : '<p class="muted small" style="margin-top:0.8rem;">Maximaal ' + ML_MAX_SETS + ' sets.</p>') +
+        liveOutcomeHtml() +
         '<p class="muted small" style="margin:0.8rem 0 0;">Steeds dezelfde teams? Dan telt het als één partij. Wisselende partners? Dan krijgt iedereen per gewonnen set een persoonlijke overwinning op de ranglijst.</p>' +
         '<div class="ml-photo">' + (st.photo
           ? '<img src="' + st.photo + '" alt="Foto van jullie potje"><button type="button" class="btn secondary small" data-act="photo-del">Foto weghalen</button>'
@@ -5171,11 +5213,10 @@
         }
         rotating = true;
       });
-      var winnerSide = null;
+      var winnerSide = null, decision = null;
       if (!rotating) {
-        var aSets = sets.filter(function (s) { return s.scoreA > s.scoreB; }).length;
-        if (aSets * 2 === sets.length) { st.error = 'Evenveel sets gewonnen — voeg de beslissende set toe.'; render(); return; }
-        winnerSide = aSets * 2 > sets.length ? 'A' : 'B';
+        decision = decideBySets(sets);
+        winnerSide = decision.side;
       }
       var played = st.players.filter(function (id) { return sets.some(function (s) { return s.a.indexOf(id) !== -1 || s.b.indexOf(id) !== -1; }); });
       var participants = played.map(function (id) {
@@ -5191,6 +5232,7 @@
       var doc = {
         clubId: st.clubId, score: sets.map(function (s) { return s.scoreA + '-' + s.scoreB; }).join(', '),
         winnerSide: winnerSide, rotating: rotating, sets: sets, guestNames: guestNames,
+        draw: !!(decision && !decision.side), decidedBy: decision ? decision.by : null, gamesA: decision ? decision.ga : null, gamesB: decision ? decision.gb : null,
         submittedBy: S.playerId, status: allConfirmed ? 'confirmed' : 'pending', participants: participants,
         playedAt: fromPlan && planMatchStart(fromPlan) ? planMatchStart(fromPlan).toISOString() : new Date().toISOString(), period: PERIOD_NOW, createdAt: new Date().toISOString(),
         planCode: fromPlan ? fromPlan.code : null,
@@ -5206,7 +5248,7 @@
         var registered = played.filter(function (id) { return !isGuestId(id); });
         if (registered.length > 2) await ensureGroupChatForMatch(matchRef.id, st.clubId, registered);
         if (allConfirmed) {
-          await createPost({ type: 'matchResult', clubId: st.clubId, participants: participants, score: doc.score, winnerSide: winnerSide, sets: sets, rotating: rotating, guestNames: guestNames, imageDataUrl: st.photo || null });
+          await createPost({ type: 'matchResult', clubId: st.clubId, participants: participants, score: doc.score, winnerSide: winnerSide, sets: sets, rotating: rotating, guestNames: guestNames, imageDataUrl: st.photo || null, draw: doc.draw, decidedBy: doc.decidedBy, gamesA: doc.gamesA, gamesB: doc.gamesB });
           await refreshMyGroupChats(true);
         }
         st.done = { matchId: matchRef.id, match: doc, waiting: participants.filter(function (p) { return !p.confirmed; }).map(function (p) { return p.playerId; }) };
@@ -5334,7 +5376,7 @@
             await createPost({
               authorId: m.submittedBy, type: 'matchResult', clubId: m.clubId,
               participants: m.participants, score: m.score, winnerSide: m.winnerSide,
-              sets: m.sets || null, rotating: !!m.rotating, guestNames: m.guestNames || {}, imageDataUrl: m.photoDataUrl || null
+              sets: m.sets || null, rotating: !!m.rotating, guestNames: m.guestNames || {}, imageDataUrl: m.photoDataUrl || null, draw: !!m.draw, decidedBy: m.decidedBy || null, gamesA: m.gamesA, gamesB: m.gamesB
             });
             await refreshMyGroupChats(true);
           }
